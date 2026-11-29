@@ -3,7 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>JBSI Portfolio</title>
+    <title>JBSI Portfolio — Live Mode</title>
+    <meta name="description" content="Interactive 3D Live World Portfolio of Jaspreet Bhatia." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jaspreet-bhatia-si.github.io/portfolio/live.html" />
+    <meta property="og:title" content="JBSI Portfolio — Live 3D Experience" />
+    <meta property="og:description" content="Explore Jaspreet Bhatia's AI, Full-Stack, and ML projects in an interactive 3D world." />
+    <meta property="og:image" content="https://jaspreet-bhatia-si.github.io/portfolio/profile.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JBSI Portfolio — Live 3D Experience" />
+    <meta name="twitter:description" content="Explore Jaspreet Bhatia's AI, Full-Stack, and ML projects in an interactive 3D world." />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -132,13 +141,18 @@ window.onerror = function(msg, url, line, col, error) { alert("GLOBAL ERROR: " +
 try {
         // --- POCHINKI ARCHITECTURE (Extended Layout) ---
         const buildings = [
-            { id: 'proj-curator', type: 'Project', x: -130, z: -50, tx: -100, tz: -50, color: 0x10b981, icon: 'solar:robot-linear', title: 'Curator AI', desc: 'Autonomous AI media curator. Groq LLMs & RAG pipeline built in Python.', tech: ['FastAPI', 'React', 'Docker'], link: 'https://curator.foodzie.store', linkText: 'Launch Web App' },
-            { id: 'proj-foodzie', type: 'Project', x: -130, z: 0, tx: -100, tz: 0, color: 0xf97316, icon: 'solar:cart-linear', title: 'Foodzie Platform', desc: 'Massive E-Commerce ecosystem running a Flutter mobile client.', tech: ['Flutter', 'Python', 'Postgres'], link: 'https://foodzie.store', linkText: 'Launch Platform' },
-            { id: 'proj-stark', type: 'Project', x: -130, z: 50, tx: -100, tz: 50, color: 0x3b82f6, icon: 'solar:microchip-linear', title: 'Stark AI', desc: 'Desktop voice assistant automating OS tasks.', tech: ['Python', 'NLP'], link: 'https://github.com/Jaspreet-Bhatia-SI/stark-ai', linkText: 'View on GitHub' },
-            
-            { id: 'proj-mltree', type: 'Project', x: 130, z: -50, tx: 100, tz: -50, color: 0x84cc16, icon: 'solar:network-linear', title: 'ML Tree', desc: 'Interactive node-based architecture mapping 150+ ML algorithms.', tech: ['D3.js', 'Data Science'], link: 'https://jaspreet-bhatia-si.github.io/ml-tree', linkText: 'View Visualization' },
-            { id: 'proj-crypto', type: 'Project', x: 130, z: 0, tx: 100, tz: 0, color: 0xe11d48, icon: 'solar:shield-keyhole-linear', title: 'CryptoAuth', desc: 'Cryptographic tool for secure password generation.', tech: ['Cryptography', 'JS'], link: 'https://jaspreet-bhatia-si.github.io/secure-password-generator', linkText: 'Use Generator' },
-            { id: 'proj-resq', type: 'Project', x: 130, z: 50, tx: 100, tz: 50, color: 0xeab308, icon: 'solar:routing-2-linear', title: 'ResQ AI', desc: 'ML emergency response optimization for critical emergency vehicles.', tech: ['Python', 'Algorithms'], link: 'https://github.com/Jaspreet-Bhatia-SI/ResQ-AI', linkText: 'View on GitHub' },
+            { id: 'proj-curator', type: 'Project Suite', x: -130, z: -100, tx: -100, tz: -100, color: 0x10b981, icon: 'solar:robot-linear', title: 'Curator AI Suite', desc: 'Autonomous AI learning roadmap curator & media ecosystem across Web (FastAPI/React), Terminal CLI (yt-dlp), and Android Capacitor Mobile App.', tech: ['FastAPI', 'React', 'CLI', 'Capacitor'], link: 'https://curator.foodzie.store', linkText: 'Launch Web App' },
+            { id: 'proj-foodzie', type: 'In Progress', x: -130, z: -50, tx: -100, tz: -50, color: 0xf97316, icon: 'solar:cart-linear', title: 'Foodzie Platform', desc: 'Full-stack campus food delivery marketplace powered by Next.js App Router, Express/Postgres backend, vendor & rider portals.', tech: ['Next.js', 'Express', 'PostgreSQL'], link: 'https://foodzie.store', linkText: 'Launch Platform' },
+            { id: 'proj-compressor', type: 'Project Suite', x: -130, z: 0, tx: -100, tz: 0, color: 0x3b82f6, icon: 'solar:zip-file-linear', title: 'JBSI File Compressor', desc: 'Multi-codec compression & format converter for Images, PDFs, Video, Audio, SVG, Office & Archives—available as Python CLI and pure browser studio.', tech: ['Python CLI', 'Web Studio', 'FFmpeg'], link: 'https://github.com/Jaspreet-Bhatia-SI/compressor', linkText: 'Open Compressor CLI' },
+            { id: 'proj-embodied', type: 'Project', x: -130, z: 50, tx: -100, tz: 50, color: 0x06b6d4, icon: 'solar:cpu-bolt-linear', title: 'Embodied AI 365', desc: 'Interactive 365-day humanoid robotics & Embodied AI curriculum hub with AI tutor, Pomodoro tracker, React UI, and FastAPI backend.', tech: ['React', 'FastAPI', 'ROS 2'], link: 'https://github.com/Jaspreet-Bhatia-SI/embodied-ai-365', linkText: 'View Repository' },
+
+            { id: 'proj-mltree', type: 'Project', x: 130, z: -100, tx: 100, tz: -100, color: 0x84cc16, icon: 'solar:network-linear', title: 'ML Algorithm Universe', desc: 'Interactive node-based taxonomy exploring 150+ Machine Learning algorithms across Supervised, Unsupervised, Deep Learning, and RL.', tech: ['HTML5', 'Visualization', 'ML'], link: 'https://github.com/Jaspreet-Bhatia-SI/ml-algorithm-universe', linkText: 'Open Universe' },
+            { id: 'proj-pdflock', type: 'Project Suite', x: 130, z: -50, tx: 100, tz: -50, color: 0xa855f7, icon: 'solar:lock-password-linear', title: 'PDF Lock & Unlock', desc: 'Encrypt and decrypt PDF files seamlessly through a Flask/Streamlit web hub (pdf-lock-unlock-web) or batch pypdf terminal CLI.', tech: ['Flask', 'Streamlit', 'pypdf CLI'], link: 'https://github.com/Jaspreet-Bhatia-SI/pdf-lock-unlock-web', linkText: 'View Web Repo' },
+            { id: 'proj-vault', type: 'Project Suite', x: 130, z: 0, tx: 100, tz: 0, color: 0xe11d48, icon: 'solar:shield-keyhole-linear', title: 'Secure Password Vault', desc: 'Cryptographic password generator and SQLite credential manager featuring a Streamlit web dashboard and salted PBKDF2-HMAC-SHA256 CLI.', tech: ['Streamlit', 'PBKDF2', 'SQLite CLI'], link: 'https://github.com/Jaspreet-Bhatia-SI/secure-password-vault-web', linkText: 'View Vault Repo' },
+            { id: 'proj-print', type: 'Project Suite', x: 130, z: 50, tx: 100, tz: 50, color: 0xf59e0b, icon: 'solar:printer-linear', title: 'Bhatia Print Calculator', desc: 'Smart print pricing estimator handling mixed B&W/Color page ranges, free >50pg spiral binding, UPI checkout, WhatsApp order export, and CLI.', tech: ['HTML5/JS', 'UPI/WhatsApp', 'Python CLI'], link: 'https://github.com/Jaspreet-Bhatia-SI/bhatia-print-calculator-web', linkText: 'View Print Repo' },
+
+            { id: 'proj-cli', type: 'CLI Suite', x: -32, z: -45, tx: 0, tz: -45, color: 0x14b8a6, icon: 'solar:terminal-window-linear', title: 'Terminal Utility Suite', desc: 'Collection of focused Python CLI tools: Instagram Media Downloader, IP Geolocation CLI, Wi-Fi Password Viewer (nmcli), and Rock-Paper-Scissors CLI.', tech: ['Python', 'Instaloader', 'nmcli', 'argparse'], link: 'https://github.com/Jaspreet-Bhatia-SI?tab=repositories', linkText: 'Browse CLI Repos' },
+            { id: 'proj-mlresearch', type: 'ML Lab', x: 32, z: -45, tx: 0, tz: -45, color: 0xec4899, icon: 'solar:chart-square-linear', title: 'Applied ML Research Lab', desc: 'End-to-end Jupyter ML notebooks and PDF deployment reports: PUBG Placement Predictor, Spotify Audio ML, House Prices, AI Student Impact, Teen Mental Health, and Titanic.', tech: ['Scikit-Learn', 'Pandas', 'XGBoost'], link: 'https://github.com/Jaspreet-Bhatia-SI?tab=repositories', linkText: 'Browse ML Repos' },
             
             { id: 'skill-ai', type: 'Skill Domain', x: -50, z: -150, tx: -50, tz: -120, color: 0xa855f7, icon: 'solar:brain-linear', title: 'AI & Machine Learning', desc: 'Deep expertise in training neural networks and LLM pipelines.', tech: ['TensorFlow', 'PyTorch'], link: null },
             { id: 'skill-backend', type: 'Skill Domain', x: 50, z: -150, tx: 50, tz: -120, color: 0x06b6d4, icon: 'solar:server-square-linear', title: 'Backend Architecture', desc: 'Scalable server-side infrastructure and GraphQL APIs.', tech: ['Python', 'Node.js', 'Go'], link: null },

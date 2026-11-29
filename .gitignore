@@ -7,3 +7,10 @@ venv/
 
 # Private Commands
 COMMANDS_CHEATSHEET.txt
+
+# Datasets
+*.csv
+*.CSV
+*.db
+.env.*
+key_secrets.txt

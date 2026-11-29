@@ -1,0 +1,19 @@
+# JBSI Portfolio — Jaspreet Bhatia
+
+> Interactive 3D Survival City Portfolio showcasing Jaspreet Bhatia's engineering projects across AI/RAG, Full-Stack Web Apps, Mobile Apps, Machine Learning, and CLI Developer Tools.
+
+## Entrypoints
+- `/portfolio.html` — Full 3D city + mobile phone OS interface
+- `/live.html` — Interactive 3D magazine experience
+- `/sitemap.xml` — XML Sitemap
+
+## Featured Project Ecosystem
+- **Curator AI**: Web (`CuratorAI`), CLI (`curator-jbsi-cli`), Mobile (`curator-ai-mobile`)
+- **Foodzie**: Full-stack campus food delivery platform
+- **JBSI File Compressor**: CLI (`compressor`) & Browser Web Studio (`file-compressor-web`)
+- **PDF Lock & Unlock**: Flask Web (`pdf-lock-unlock-web`) & CLI (`pdf-lock-unlock-cli`)
+- **Secure Password Vault**: Streamlit Web (`secure-password-vault-web`) & CLI (`secure-password-vault-cli`)
+- **Bhatia Print Calculator**: Web (`bhatia-print-calculator-web`) & CLI (`bhatia-print-calculator-cli`)
+- **Embodied AI & Robotics 365**: Full-stack 365-day robotics curriculum
+- **ML Algorithm Universe**: Interactive visual map of 150+ ML algorithms
+- **CLI & ML Utilities**: Instagram Media Downloader, IP Geolocation CLI, Wi-Fi Password Viewer CLI, Rock-Paper-Scissors CLI, and applied ML notebooks
