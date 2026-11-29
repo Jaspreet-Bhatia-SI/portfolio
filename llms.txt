@@ -13,7 +13,7 @@
 - **JBSI File Compressor**: CLI (`compressor`) & Browser Web Studio (`file-compressor-web`)
 - **PDF Lock & Unlock**: Flask Web (`pdf-lock-unlock-web`) & CLI (`pdf-lock-unlock-cli`)
 - **Secure Password Vault**: Streamlit Web (`secure-password-vault-web`) & CLI (`secure-password-vault-cli`)
-- **Bhatia Print Calculator**: Web (`bhatia-print-calculator-web`) & CLI (`bhatia-print-calculator-cli`)
+- **JBSI Prints**: Web (`jbsi-prints-web`) & CLI (`jbsi-prints-cli`)
 - **Embodied AI & Robotics 365**: Full-stack 365-day robotics curriculum
 - **ML Algorithm Universe**: Interactive visual map of 150+ ML algorithms
 - **CLI & ML Utilities**: Instagram Media Downloader, IP Geolocation CLI, Wi-Fi Password Viewer CLI, Rock-Paper-Scissors CLI, and applied ML notebooks
