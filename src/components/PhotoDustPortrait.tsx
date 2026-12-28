@@ -43,6 +43,7 @@ interface AmbientMote {
 interface PhotoDustPortraitProps {
   src?: string;
   alt?: string;
+  scrollStartPx?: number;
   scrollRangePx?: number;
   className?: string;
 }
@@ -64,6 +65,7 @@ function hash2D(x: number, y: number): number {
 export default function PhotoDustPortrait({
   src = "/profile-cutout.png",
   alt = "Jaspreet Bhatia portrait",
+  scrollStartPx = 850,
   scrollRangePx = 520,
   className = "",
 }: PhotoDustPortraitProps) {
@@ -100,7 +102,11 @@ export default function PhotoDustPortrait({
     let motes: AmbientMote[] = [];
 
     // Smoothly interpolated scroll progress
-    let targetProgress = clamp(window.scrollY / scrollRangePx, 0, 1);
+    let targetProgress = clamp(
+      (window.scrollY - scrollStartPx) / scrollRangePx,
+      0,
+      1
+    );
     let currentProgress = targetProgress;
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -429,7 +435,11 @@ export default function PhotoDustPortrait({
     };
 
     const handleScroll = () => {
-      targetProgress = clamp(window.scrollY / scrollRangePx, 0, 1);
+      targetProgress = clamp(
+        (window.scrollY - scrollStartPx) / scrollRangePx,
+        0,
+        1
+      );
     };
 
     const handleMotionChange = (e: MediaQueryListEvent) => {
@@ -461,7 +471,7 @@ export default function PhotoDustPortrait({
       motionQuery.removeEventListener("change", handleMotionChange);
       resizeObserver.disconnect();
     };
-  }, [src, scrollRangePx]);
+  }, [src, scrollStartPx, scrollRangePx]);
 
   return (
     <div

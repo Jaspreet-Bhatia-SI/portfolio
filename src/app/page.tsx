@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import PaperBurnIntro from "@/components/PaperBurnIntro";
+import NewspaperScrollBurn from "@/components/NewspaperScrollBurn";
+import PhotoTrail from "@/components/PhotoTrail";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import BentoProjects from "@/components/BentoProjects";
@@ -11,7 +12,6 @@ import ProjectPortalModal from "@/components/ProjectPortalModal";
 import type { Project } from "@/data/portfolio";
 
 export default function Home() {
-  const [burnActive, setBurnActive] = useState(true);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [originRect, setOriginRect] = useState<{
     top: number;
@@ -28,17 +28,24 @@ export default function Home() {
     setSelectedProject(project);
   };
 
+  const handleReplayBurn = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <div className="relative min-h-screen bg-zinc-950 bg-grid-pattern text-zinc-100">
-      <PaperBurnIntro
-        active={burnActive}
-        onComplete={() => setBurnActive(false)}
-      />
+      <NewspaperScrollBurn />
+      <PhotoTrail />
 
-      <Navbar onReplayBurn={() => setBurnActive(true)} />
+      {/* Scroll runway for diagonal newspaper burn (0 -> 850px) while Hero stays pinned behind */}
+      <div className="relative min-h-[calc(100vh+850px)]">
+        <div className="sticky top-0">
+          <Navbar onReplayBurn={handleReplayBurn} />
+          <HeroSection />
+        </div>
+      </div>
 
       <main>
-        <HeroSection />
         <BentoProjects onSelectProject={handleSelectProject} />
         <ExperienceAndSkills />
       </main>

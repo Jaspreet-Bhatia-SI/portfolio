@@ -5,11 +5,14 @@ import { motion } from "framer-motion";
 import { ArrowDownRight, MapPin, Sparkles } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import PhotoDustPortrait from "@/components/PhotoDustPortrait";
+import SilkHeroWrapper from "@/components/SilkHeroWrapper";
+import FollowText from "@/components/FollowText";
 import { PROFILE } from "@/data/portfolio";
 
 export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden pt-16 pb-14 sm:pt-24 sm:pb-20">
+    <SilkHeroWrapper>
+      <section className="relative overflow-hidden pt-16 pb-14 sm:pt-24 sm:pb-20">
       {/* Subtle ambient glow */}
       <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[340px] rounded-full bg-amber-500/10 blur-[120px]" />
 
@@ -38,11 +41,12 @@ export default function HeroSection() {
             </div>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-zinc-50 leading-[1.06]">
-              Building{" "}
-              <span className="bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 bg-clip-text text-transparent">
-                autonomous AI
-              </span>{" "}
-              &amp; scalable cloud products.
+              <FollowText text="Building " />
+              <FollowText
+                text="autonomous AI"
+                letterClassName="bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 bg-clip-text text-transparent"
+              />
+              <FollowText text=" & scalable cloud products." />
             </h1>
 
             <p className="text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
@@ -133,5 +137,6 @@ export default function HeroSection() {
         </div>
       </div>
     </section>
+    </SilkHeroWrapper>
   );
 }

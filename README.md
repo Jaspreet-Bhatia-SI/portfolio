@@ -13,8 +13,9 @@ Modern, interactive developer portfolio for **Jaspreet Bhatia (JBSI)** — Full-
 
 ## ✨ Signature Visual Effects & Features
 
-- **🔥 Organic Paper Burn Intro (`PaperBurnIntro.tsx`):** 60fps HTML5 Canvas procedural burn-front reveal with paper grain texture, multi-octave organic burn contours, layered sepia scorch + carbonized char rim + incandescent ember glow, and drifting sparks & ash flakes (supports click-to-ignite/accelerate and replay from the navbar).
-- **✨ Scroll-Driven Photo Dust Dispersion (`PhotoDustPortrait.tsx`):** Transparent portrait cutout (`profile-cutout.png`) rendered over an atmospheric obsidian & amber studio rim-light backdrop. Scrolling down smoothly dissolves the portrait in a diagonal wave into thousands of glowing wind-blown dust particles, and scrolling back up reassembles it.
+- **📰 Diagonal Newspaper Scroll Burn (`NewspaperScrollBurn.tsx`):** Opens as a vintage broadsheet (*The JBSI Chronicle*) featuring Jaspreet's photo and multi-column articles; scrolling burns the paper diagonally from top-left to bottom-right with charred edges, embers, and ash to reveal the modern site.
+- **✨ Scroll-Driven Photo Dust Dispersion (`PhotoDustPortrait.tsx`):** Transparent portrait cutout (`profile-cutout.png`) rendered over an obsidian & amber studio rim-light backdrop that dissolves into wind-blown dust particles on scroll.
+- **🪡 Silk Page, Photo Trail & Follow Text (`SilkHeroWrapper.tsx`, `PhotoTrail.tsx`, `FollowText.tsx`):** 60fps cursor-reactive cloth drape, trailing photo/project snapshots, and 3D cursor-following headline letters (with automatic static fallback on slow/touch devices).
 - **🌀 Project Portal Zoom (`ProjectPortalModal.tsx`):** Clicking any project card launches a spring-animated portal zoom from the card's exact viewport coordinates into a full-screen architecture, stack, and live-link dossier.
 - **🧩 Bento Grid & Category Filtering (`BentoProjects.tsx`):** Filter across **AI & ML**, **Full-Stack**, and **CLI & Tools** projects.
 
