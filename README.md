@@ -27,14 +27,11 @@ Modern, interactive developer portfolio for **Jaspreet Bhatia (JBSI)** — Full-
 - **JBSI Prints** — Smart B&W/Color print estimator with UPI & WhatsApp order export (`HTML5/JS`, `Python CLI`)
 - **ML Algorithm Universe** — Interactive visual explorer for core machine learning algorithms
 
-## 🛠️ Local Development
+## 🌐 Live Deployment
 
-```bash
-npm install
-npm run dev
-```
+Deployed on **Vercel** with automatic production updates from `main`:
 
-Open [http://localhost:3000](http://localhost:3000) to view locally.
+👉 **[https://jbsi-portfolio.vercel.app](https://jbsi-portfolio.vercel.app)**
 
 ## 🌍 Connect
 
