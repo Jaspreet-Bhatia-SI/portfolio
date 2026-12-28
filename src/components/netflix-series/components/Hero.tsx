@@ -46,9 +46,12 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
   ];
 
   const floating = [
-    { text: education[0].score, sub: 'B.Tech AI & ML', pos: 'left-[2%] top-[30%]', depth: 1 },
-    { text: `${achievements[0].title}`, sub: achievements[0].org, pos: 'right-[0%] top-[18%]', depth: -1 },
-    { text: 'Java · React · Node.js', sub: 'Primary stack', pos: 'right-[4%] bottom-[24%]', depth: 0.6 },
+    { text: '8.49 SGPA', sub: 'Semester 1', pos: 'left-[1%] top-[20%]', depth: 0.9 },
+    { text: '8.75 SGPA', sub: 'Semester 2', pos: 'left-[3%] top-[41%]', depth: 0.6 },
+    { text: '8.95 CGPA', sub: 'Overall (Sem 1–5)', pos: 'left-[2%] bottom-[18%]', depth: 0.8 },
+    { text: '9.40 SGPA', sub: 'Semester 3', pos: 'right-[2%] top-[18%]', depth: -0.9 },
+    { text: '8.81 SGPA', sub: 'Semester 4', pos: 'right-[1%] top-[41%]', depth: -0.6 },
+    { text: '9.30 SGPA', sub: 'Semester 5', pos: 'right-[4%] bottom-[18%]', depth: 0.7 },
   ];
 
   return (

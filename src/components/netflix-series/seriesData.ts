@@ -9,7 +9,7 @@ export const profile = {
   role: "Full-Stack AI Developer & Cloud Engineer",
   tagline: ["Full-Stack AI Developer", "AI / ML & RAG", "Cloud & Linux"],
   intro:
-    "A B.Tech Computer Science & Engineering (AI & ML) student at SBBSU (Sem 1–5 SGPAs: 8.49, 8.75, 9.4, 8.81, 9.3) and Part-Time Web Developer & Maintainer building autonomous AI agents, RAG pipelines, and full-stack web & CLI platforms.",
+    "A B.Tech Computer Science & Engineering (AI & ML) student at SBBSU and Part-Time Web Developer & Maintainer building autonomous AI agents, RAG pipelines, and full-stack web & CLI platforms.",
   location: "Punjab, India",
   email: "bhatiajaspreet161@gmail.com",
   links: {
@@ -31,7 +31,7 @@ export const education = [
     place: "Punjab, India",
     degree: "Bachelor of Technology — Computer Science & Engineering (AI & ML)",
     period: "Ongoing (Sem 1–5)",
-    score: "SGPAs: 8.49, 8.75, 9.4, 8.81, 9.3",
+    score: "8.95 CGPA (Sem 1–5)",
   },
 ];
 
