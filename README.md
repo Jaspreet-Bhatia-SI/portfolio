@@ -1,6 +1,6 @@
 # Jaspreet Bhatia (JBSI) — Portfolio
 
-**Live Site:** [https://jbsi-portfolio.vercel.app](https://jbsi-portfolio.vercel.app)
+**Live Site:** [https://jbsi.vercel.app](https://jbsi.vercel.app)
 
 Full-Stack AI Developer & Cloud Engineer (`B.Tech CSE (AI/ML) @ SBBSU`).
 
