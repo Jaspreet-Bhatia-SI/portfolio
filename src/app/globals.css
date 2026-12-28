@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --foreground: #f4f4f5;
+  --background: #efe6d5;
+  --foreground: #1a1612;
 }
 
 @theme inline {
@@ -10,39 +10,152 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-ink: #07070a;
+  --color-ink-2: #0e0e13;
+  --color-ink-3: #16161d;
+  --color-crimson: #e5132b;
+  --color-crimson-2: #ff3d5a;
+  --color-bone: #f4f1ec;
+  --color-mist: #a7a6ad;
+  --color-smoke: #6d6c75;
+  --font-display: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+}
+
+:root {
+  --gutter: clamp(16px, 4vw, 56px);
+}
+
+.gutter {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.grain {
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.rail {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.has-custom-cursor,
+.has-custom-cursor a,
+.has-custom-cursor button,
+.has-custom-cursor [role='button'] {
+  cursor: none;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(244, 241, 236, 0.28);
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.light-streak {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(229, 19, 43, 0.65), transparent);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #09090b;
-  color: #f4f4f5;
+  scroll-snap-type: y proximity;
+  background-color: #efe6d5;
+  color: #1a1612;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
 }
 
 body {
-  background-color: #09090b;
-  color: #f4f4f5;
+  background-color: #efe6d5;
+  color: #1a1612;
+  font-family: var(--font-editorial-body), Georgia, serif;
   overflow-x: hidden;
 }
 
-/* Subtle architectural grid background */
-.bg-grid-pattern {
-  background-size: 48px 48px;
+/* Clean aged newspaper background with subtle patina & fine paper fibers */
+.newsprint-canvas {
+  background-color: #e4d5b7;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    /* Aged parchment vignette & subtle patina */
+    radial-gradient(ellipse at 12% 14%, rgba(148, 108, 56, 0.16) 0%, transparent 42%),
+    radial-gradient(ellipse at 86% 24%, rgba(135, 96, 48, 0.14) 0%, transparent 38%),
+    radial-gradient(ellipse at 18% 82%, rgba(128, 90, 44, 0.15) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 46%, rgba(244, 234, 212, 0.78) 0%, rgba(219, 202, 170, 0.56) 72%, rgba(148, 114, 70, 0.42) 100%),
+    /* Fine vintage newsprint paper fibers */
+    repeating-linear-gradient(0deg, rgba(26, 22, 18, 0.02) 0px, rgba(26, 22, 18, 0.02) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(90deg, rgba(26, 22, 18, 0.012) 0px, rgba(26, 22, 18, 0.012) 1px, transparent 1px, transparent 4px);
 }
 
-/* Custom scrollbar */
+/* Fine SVG paper grain overlay (no wrinkles) */
+.newsprint-grain {
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* Thin editorial newspaper rules */
+.news-rule-b {
+  border-bottom: 1px solid rgba(26, 22, 18, 0.35);
+}
+.news-rule-t {
+  border-top: 1px solid rgba(26, 22, 18, 0.35);
+}
+.news-rule-r {
+  border-right: 1px solid rgba(26, 22, 18, 0.35);
+}
+.news-rule-l {
+  border-left: 1px solid rgba(26, 22, 18, 0.35);
+}
+
+/* Classic editorial drop-cap */
+.editorial-dropcap {
+  float: left;
+  margin: 2px 10px 0 0;
+  font-family: var(--font-editorial-display), Georgia, serif;
+  font-size: 3.1rem;
+  font-weight: 900;
+  line-height: 0.85;
+  color: #1a1612;
+}
+
+/* Soft paper-blended portrait edges */
+.portrait-paper-blend {
+  -webkit-mask-image: radial-gradient(ellipse 84% 88% at 50% 48%, #000 68%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 88% at 50% 48%, #000 68%, transparent 100%);
+}
+
+/* Custom newsprint scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: #e2d5be;
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: rgba(26, 22, 18, 0.35);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: rgba(26, 22, 18, 0.55);
 }

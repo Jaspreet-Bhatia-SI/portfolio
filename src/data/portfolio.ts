@@ -38,20 +38,20 @@ export const PROJECTS: Project[] = [
     featured: true,
     accent: "#10b981",
     accentGlow: "rgba(16, 185, 129, 0.35)",
-    stack: ["FastAPI", "React", "Groq LLM", "Node.js", "Capacitor", "FFmpeg"],
+    stack: ["FastAPI", "React", "Groq LLM", "Node.js", "FFmpeg"],
     description:
-      "An agentic AI ecosystem under JBSI that dynamically generates structured educational roadmaps and curated media playlists from natural language queries, augmented by real-time web search (RAG) across Web, Terminal CLI, and Android.",
+      "An agentic AI ecosystem under JBSI that dynamically generates structured educational roadmaps and curated media playlists from natural language queries, augmented by real-time web search (RAG) across Web and Terminal CLI.",
     architecture: [
       "FastAPI backend orchestrating Groq LLM inference and real-time RAG retrieval",
       "React web interface with interactive roadmap graphs and media streaming",
-      "Companion Terminal CLI (curator-jbsi-cli) & Android Capacitor mobile app",
+      "Companion Terminal CLI (curator-jbsi-cli) for fast developer workflows",
     ],
     highlights: [
-      "Multi-platform suite: Web, CLI, and Android Mobile",
+      "Dual-platform suite: Web and Terminal CLI",
       "Anti-bot resilient media extraction pipeline with FFmpeg",
       "Real-time search-augmented roadmap synthesis",
     ],
-    liveUrl: "https://curator.foodzie.store",
+    liveUrl: "https://curator-ai-jbsi.vercel.app",
     repoUrl: "https://github.com/Jaspreet-Bhatia-SI/CuratorAI",
   },
   {
@@ -105,21 +105,21 @@ export const PROJECTS: Project[] = [
   {
     id: "chat-with-pdf",
     title: "Chat with PDF (RAG Agent)",
-    tagline: "Sub-second semantic search, CLI & Streamlit QA + Antigravity Skill",
+    tagline: "Sub-second semantic search, CLI & Streamlit QA + Skill",
     category: "AI & ML",
     status: "Completed",
     accent: "#a855f7",
     accentGlow: "rgba(168, 85, 247, 0.35)",
     stack: ["Python", "LangChain", "ChromaDB", "Hugging Face", "Streamlit", "Groq / Ollama"],
     description:
-      "An intelligent Retrieval-Augmented Generation (RAG) agent—also packaged as a reusable Antigravity AI Skill (chat-with-pdf-rag-agent)—that ingests multi-page PDFs via pypdf, builds local ChromaDB vector embeddings, and answers questions strictly from retrieved context.",
+      "An intelligent Retrieval-Augmented Generation (RAG) agent—also packaged as a reusable Skill (chat-with-pdf-rag-agent)—that ingests multi-page PDFs via pypdf, builds local ChromaDB vector embeddings, and answers questions strictly from retrieved context.",
     architecture: [
       "rag_engine.py: pypdf extraction + overlapping chunking (800/120) & all-MiniLM-L6-v2 embeddings in ChromaDB",
       "Dual interfaces: interactive terminal CLI (main.py) & Streamlit Web UI (app.py)",
-      "Grounded inference via Groq API or local Ollama (llama3.2), integrated as an Antigravity Agent Skill",
+      "Grounded inference via Groq API or local Ollama (llama3.2), integrated as a reusable Skill",
     ],
     highlights: [
-      "Available as CLI, Streamlit Web UI & Antigravity Agent Skill",
+      "Available as CLI, Streamlit Web UI & reusable Skill",
       "Privacy-friendly local Hugging Face embeddings + ChromaDB",
       "Zero-hallucination context-grounded PDF answers",
     ],
@@ -175,9 +175,17 @@ export const PROJECTS: Project[] = [
 
 export const EXPERIENCE = [
   {
+    role: "Web Developer & Website Maintainer (Part-Time)",
+    company: "Sant Baba Bhag Singh University (SBBSU)",
+    period: "Present (Part-Time)",
+    summary:
+      "Develop, update, and maintain live university web portals—building PHP/MySQL PhD entrance registration, roll-number generation, and admit-card systems, managing production databases, and shipping responsive UI updates.",
+    tags: ["PHP", "MySQL", "phpMyAdmin", "HTML", "CSS", "JS", "Plesk Web Hosting"],
+  },
+  {
     role: "AI & Machine Learning Trainee",
     company: "O7 Services IT Company",
-    period: "2025",
+    period: "Dec 2025 – May 2026",
     summary:
       "Completed intensive hands-on training in Python, Data Science, Machine Learning, and Generative AI—architecting autonomous models, RAG pipelines, and agentic frameworks.",
     tags: ["Python", "Data Science", "Machine Learning", "Generative AI", "RAG"],
@@ -185,7 +193,7 @@ export const EXPERIENCE = [
   {
     role: "Cloud Computing Trainee",
     company: "O7 Services IT Company",
-    period: "2025",
+    period: "2026",
     summary:
       "Mastered end-to-end Linux cloud deployments using NGINX, Apache2, SSL/TLS certificates, and firewall hardening—deploying the Foodzie platform as a production case study.",
     tags: ["Linux", "NGINX", "Apache2", "SSL/TLS", "AWS / Cloud"],
@@ -198,8 +206,8 @@ export const SKILL_GROUPS = [
     items: ["PyTorch", "TensorFlow", "Scikit-learn", "LangChain", "Hugging Face", "RAG Pipelines", "OpenCV", "MLflow"],
   },
   {
-    title: "Full-Stack & Mobile",
-    items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "FastAPI", "Capacitor"],
+    title: "Full-Stack & CLI",
+    items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "FastAPI", "Python CLI"],
   },
   {
     title: "Cloud, DevOps & Data",
@@ -209,4 +217,28 @@ export const SKILL_GROUPS = [
     title: "Languages",
     items: ["Python", "TypeScript / JS", "C++", "C", "Java", "Bash", "SQL"],
   },
+];
+
+export const AGENT_SKILLS = [
+  {
+    name: "Chat with PDF RAG Agent Skill (chat-with-pdf-rag-agent)",
+    summary:
+      "Ingests multi-page PDFs via pypdf, builds ChromaDB vector embeddings with Hugging Face all-MiniLM-L6-v2, and answers grounded questions via Groq or local Ollama.",
+  },
+  {
+    name: "Curator JBSI CLI (curator-jbsi-cli)",
+    summary:
+      "Terminal-first AI roadmap & media pipeline with Groq LLM reasoning and FFmpeg integration.",
+  },
+  {
+    name: "Multi-Agent Orchestration & Automation",
+    summary:
+      "Custom MCP/CLI workflows, NGINX + SSL/TLS cloud hardening, and automated CI/CD deployments.",
+  },
+];
+
+export const CERTIFICATES = [
+  "Certificate in AI, Machine Learning & Generative AI — O7 Services IT Company (Dec 2025 – May 2026)",
+  "Certificate in Cloud Computing & Linux Server Deployment — O7 Services IT Company (2026)",
+  "Full-Stack AI & RAG Systems Portfolio — Verified Open-Source Repositories",
 ];

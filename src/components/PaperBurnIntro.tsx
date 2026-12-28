@@ -1,26 +1,17 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Flame, X } from "lucide-react";
 
-interface PaperBurnIntroProps {
-  active: boolean;
-  onComplete: () => void;
-}
-
-interface Harmonic {
-  freq: number;
-  amp: number;
-  phase: number;
-  speed: number;
-}
-
-interface EmberPocket {
+interface FireParticle {
   x: number;
   y: number;
-  triggerAt: number;
-  maxRadius: number;
-  harmonics: Harmonic[];
+  vx: number;
+  vy: number;
+  size: number;
+  life: number;
+  decay: number;
+  wobblePhase: number;
+  wobbleSpeed: number;
 }
 
 interface EmberParticle {
@@ -30,578 +21,494 @@ interface EmberParticle {
   vy: number;
   size: number;
   life: number;
-  maxLife: number;
-  color: string;
-  flutterPhase: number;
-  flutterSpeed: number;
+  decay: number;
 }
 
-interface AshFlake {
+interface SmokeWisp {
   x: number;
   y: number;
   vx: number;
   vy: number;
-  width: number;
-  height: number;
-  rotation: number;
-  vRot: number;
-  curlPhase: number;
-  curlSpeed: number;
+  radius: number;
   life: number;
-  maxLife: number;
-  color: string;
-  hasEmberEdge: boolean;
+  decay: number;
 }
 
-const EMBER_COLORS = ["#ff4500", "#ff8c00", "#ffd166", "#ff6b1a"] as const;
-const ASH_COLORS = ["#171412", "#24201d", "#0e0c0a", "#2e2824"] as const;
-
-function createHarmonics(count: number, baseAmp: number): Harmonic[] {
-  return Array.from({ length: count }, (_, i) => ({
-    freq: i + 2,
-    amp: baseAmp / (i * 0.62 + 1),
-    phase: Math.random() * Math.PI * 2,
-    speed: (Math.random() - 0.5) * 0.045,
-  }));
-}
-
-function getOrganicRadius(
-  angle: number,
-  baseRadius: number,
-  time: number,
-  harmonics: Harmonic[]
-): number {
-  let offset = 0;
-  for (let i = 0; i < harmonics.length; i++) {
-    const h = harmonics[i];
-    offset += Math.sin(angle * h.freq + h.phase + time * h.speed) * h.amp;
-  }
-  const scale = Math.min(1, baseRadius / 72);
-  return Math.max(0, baseRadius + offset * scale);
-}
-
-function buildBurnPath(
-  cx: number,
-  cy: number,
-  baseRadius: number,
-  time: number,
-  harmonics: Harmonic[],
-  steps: number
-): Path2D {
-  const path = new Path2D();
-  for (let i = 0; i <= steps; i++) {
-    const angle = (i / steps) * Math.PI * 2;
-    const r = getOrganicRadius(angle, baseRadius, time, harmonics);
-    const px = cx + Math.cos(angle) * r;
-    const py = cy + Math.sin(angle) * r;
-    if (i === 0) {
-      path.moveTo(px, py);
-    } else {
-      path.lineTo(px, py);
-    }
-  }
-  path.closePath();
-  return path;
-}
-
-function createNoisePattern(ctx: CanvasRenderingContext2D): CanvasPattern | null {
-  const tileSize = 128;
-  const noiseCanvas = document.createElement("canvas");
-  noiseCanvas.width = tileSize;
-  noiseCanvas.height = tileSize;
-  const nCtx = noiseCanvas.getContext("2d");
-  if (!nCtx) return null;
-
-  const imgData = nCtx.createImageData(tileSize, tileSize);
-  const data = imgData.data;
-  for (let i = 0; i < data.length; i += 4) {
-    const v = Math.random() > 0.5 ? 235 : 20;
-    data[i] = v;
-    data[i + 1] = Math.round(v * 0.92);
-    data[i + 2] = Math.round(v * 0.78);
-    data[i + 3] = Math.floor(Math.random() * 14);
-  }
-  nCtx.putImageData(imgData, 0, 0);
-  return ctx.createPattern(noiseCanvas, "repeat");
-}
-
-function paintDossierSurface(
-  offscreen: HTMLCanvasElement,
-  width: number,
-  height: number,
-  dpr: number
-): void {
-  offscreen.width = Math.floor(width * dpr);
-  offscreen.height = Math.floor(height * dpr);
-  const ctx = offscreen.getContext("2d");
-  if (!ctx) return;
-
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  // Warm aged parchment / dark blueprint dossier base
-  const bgGrad = ctx.createRadialGradient(
-    width * 0.5,
-    height * 0.46,
-    Math.min(width, height) * 0.06,
-    width * 0.5,
-    height * 0.5,
-    Math.max(width, height) * 0.78
-  );
-  bgGrad.addColorStop(0, "#241f1a");
-  bgGrad.addColorStop(0.5, "#171411");
-  bgGrad.addColorStop(1, "#0b0907");
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, width, height);
-
-  // Subtle paper grain noise overlay
-  const noisePattern = createNoisePattern(ctx);
-  if (noisePattern) {
-    ctx.fillStyle = noisePattern;
-    ctx.fillRect(0, 0, width, height);
-  }
-
-  // Minor & major blueprint grid
-  const minorStep = 36;
-  const majorStep = minorStep * 4;
-
-  ctx.lineWidth = 1;
-  ctx.strokeStyle = "rgba(222, 198, 160, 0.035)";
-  ctx.beginPath();
-  for (let x = 0; x <= width; x += minorStep) {
-    ctx.moveTo(x + 0.5, 0);
-    ctx.lineTo(x + 0.5, height);
-  }
-  for (let y = 0; y <= height; y += minorStep) {
-    ctx.moveTo(0, y + 0.5);
-    ctx.lineTo(width, y + 0.5);
-  }
-  ctx.stroke();
-
-  ctx.strokeStyle = "rgba(222, 198, 160, 0.075)";
-  ctx.beginPath();
-  for (let x = 0; x <= width; x += majorStep) {
-    ctx.moveTo(x + 0.5, 0);
-    ctx.lineTo(x + 0.5, height);
-  }
-  for (let y = 0; y <= height; y += majorStep) {
-    ctx.moveTo(0, y + 0.5);
-    ctx.lineTo(width, y + 0.5);
-  }
-  ctx.stroke();
-
-  // Architectural blueprint registration marks
-  const margin = Math.max(24, Math.min(width, height) * 0.04);
-  const bracket = 18;
-  ctx.strokeStyle = "rgba(245, 196, 120, 0.22)";
-  ctx.lineWidth = 1.25;
-  ctx.beginPath();
-  // Top-left
-  ctx.moveTo(margin, margin + bracket);
-  ctx.lineTo(margin, margin);
-  ctx.lineTo(margin + bracket, margin);
-  // Top-right
-  ctx.moveTo(width - margin - bracket, margin);
-  ctx.lineTo(width - margin, margin);
-  ctx.lineTo(width - margin, margin + bracket);
-  // Bottom-left
-  ctx.moveTo(margin, height - margin - bracket);
-  ctx.lineTo(margin, height - margin);
-  ctx.lineTo(margin + bracket, height - margin);
-  // Bottom-right
-  ctx.moveTo(width - margin - bracket, height - margin);
-  ctx.lineTo(width - margin, height - margin);
-  ctx.lineTo(width - margin, height - margin - bracket);
-  ctx.stroke();
-
-  // Crisp dossier typography
-  const cx = width * 0.5;
-  const cy = height * 0.48;
-  const titleSize = Math.max(28, Math.min(54, Math.round(width * 0.045)));
-
-  ctx.save();
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-
-  ctx.fillStyle = "rgba(245, 214, 162, 0.58)";
-  ctx.font = "600 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
-  ctx.fillText("JBSI // JASPREET BHATIA — 2026", cx, cy - titleSize * 0.92);
-
-  ctx.fillStyle = "rgba(255, 247, 232, 0.94)";
-  ctx.font = `800 ${titleSize}px ui-sans-serif, system-ui, -apple-system, sans-serif`;
-  ctx.fillText("JASPREET BHATIA", cx, cy);
-
-  ctx.fillStyle = "rgba(245, 158, 11, 0.82)";
-  ctx.font = "500 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
-  ctx.fillText("FULL-STACK AI DEVELOPER · CLOUD ENGINEER", cx, cy + titleSize * 0.82);
-
-  ctx.restore();
-}
-
-export default function PaperBurnIntro({ active, onComplete }: PaperBurnIntroProps) {
+export default function PaperBurnIntro({
+  onComplete,
+  flameIntensity = 1.15,
+  mode = "intro",
+  editionLabel,
+}: {
+  onComplete?: () => void;
+  flameIntensity?: number;
+  mode?: "intro" | "transition";
+  editionLabel?: string;
+}) {
+  const isTransition = mode === "transition";
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const onCompleteRef = useRef(onComplete);
-  const [fadingOut, setFadingOut] = useState(false);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
-    onCompleteRef.current = onComplete;
-  }, [onComplete]);
-
-  useEffect(() => {
-    if (!active) return;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) {
+      setDone(true);
+      onComplete?.();
+      return;
+    }
 
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const paperCanvas = document.createElement("canvas");
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let width = window.innerWidth;
-    let height = window.innerHeight;
+    const paperBuffer = document.createElement("canvas");
+    const paperCtx = paperBuffer.getContext("2d")!;
 
-    const syncCanvasSize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      paintDossierSurface(paperCanvas, width, height, dpr);
-    };
+    const MASK_SCALE = 0.5;
+    const maskCanvas = document.createElement("canvas");
+    const maskCtx = maskCanvas.getContext("2d")!;
+    let maskImgData: ImageData | null = null;
+    let noiseField: Float32Array | null = null;
+    let maskW = 0;
+    let maskH = 0;
 
-    syncCanvasSize();
-    window.addEventListener("resize", syncCanvasSize);
+    function hash2D(x: number, y: number) {
+      const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+      return n - Math.floor(n);
+    }
 
-    let originX = width * 0.5;
-    let originY = height * 0.48;
-    const maxRadius = Math.hypot(width, height) * 0.74;
+    function smoothNoise(x: number, y: number) {
+      const ix = Math.floor(x);
+      const iy = Math.floor(y);
+      const fx = x - ix;
+      const fy = y - iy;
+      const ux = fx * fx * (3 - 2 * fx);
+      const uy = fy * fy * (3 - 2 * fy);
+      const a = hash2D(ix, iy);
+      const b = hash2D(ix + 1, iy);
+      const c = hash2D(ix, iy + 1);
+      const d = hash2D(ix + 1, iy + 1);
+      return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+    }
 
-    const mainHarmonics = createHarmonics(9, 18);
+    function fbm(x: number, y: number) {
+      let value = 0;
+      let amp = 0.52;
+      let freq = 1;
+      for (let i = 0; i < 4; i++) {
+        value += amp * smoothNoise(x * freq, y * freq);
+        freq *= 2.04;
+        amp *= 0.48;
+      }
+      return value;
+    }
 
-    // Secondary ember pockets that ignite ahead of or beside the main front
-    const pockets: EmberPocket[] = Array.from({ length: 4 }, (_, idx) => {
-      const angle = (idx / 4) * Math.PI * 2 + Math.random() * 0.9;
-      const dist = Math.min(width, height) * (0.14 + Math.random() * 0.14);
-      return {
-        x: originX + Math.cos(angle) * dist,
-        y: originY + Math.sin(angle) * dist,
-        triggerAt: 0.16 + idx * 0.08,
-        maxRadius: 95 + Math.random() * 75,
-        harmonics: createHarmonics(6, 10),
-      };
-    });
+    function rebuildNoiseField() {
+      if (!maskW || !maskH) return;
+      noiseField = new Float32Array(maskW * maskH);
+      const seedOffset = Math.random() * 100;
+      for (let gy = 0; gy < maskH; gy++) {
+        for (let gx = 0; gx < maskW; gx++) {
+          noiseField[gy * maskW + gx] = fbm(
+            (gx / maskW) * 7.2 + seedOffset,
+            (gy / maskH) * 5.6 + seedOffset
+          );
+        }
+      }
+    }
 
+    function renderParchmentCover(w: number, h: number) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      paperBuffer.width = Math.round(w * dpr);
+      paperBuffer.height = Math.round(h * dpr);
+      paperCtx.save();
+      paperCtx.scale(dpr, dpr);
+
+      const bgGrad = paperCtx.createLinearGradient(0, 0, w, h);
+      bgGrad.addColorStop(0, "#eadbc0");
+      bgGrad.addColorStop(0.52, "#dcc8a4");
+      bgGrad.addColorStop(1, "#c7b086");
+      paperCtx.fillStyle = bgGrad;
+      paperCtx.fillRect(0, 0, w, h);
+
+      const vig = paperCtx.createRadialGradient(
+        w * 0.45,
+        h * 0.45,
+        w * 0.15,
+        w * 0.5,
+        h * 0.5,
+        w * 0.78
+      );
+      vig.addColorStop(0, "rgba(255, 250, 238, 0.25)");
+      vig.addColorStop(0.7, "rgba(180, 148, 102, 0.08)");
+      vig.addColorStop(1, "rgba(108, 78, 42, 0.34)");
+      paperCtx.fillStyle = vig;
+      paperCtx.fillRect(0, 0, w, h);
+
+      for (let i = 0; i < 1600; i++) {
+        const sx = hash2D(i, 1.3) * w;
+        const sy = hash2D(i, 7.9) * h;
+        paperCtx.fillStyle =
+          i % 2 === 0 ? "rgba(62, 44, 24, 0.05)" : "rgba(255, 252, 244, 0.09)";
+        paperCtx.fillRect(sx, sy, 1.4, 1.4);
+      }
+
+      const padX = Math.max(24, w * 0.055);
+      const topY = Math.max(56, h * 0.11);
+
+      paperCtx.strokeStyle = "rgba(23, 19, 16, 0.78)";
+      paperCtx.lineWidth = 1.5;
+      paperCtx.beginPath();
+      paperCtx.moveTo(padX, topY);
+      paperCtx.lineTo(w - padX, topY);
+      paperCtx.stroke();
+
+      paperCtx.fillStyle = "#171310";
+      paperCtx.font = "600 12px serif";
+      paperCtx.textBaseline = "bottom";
+      paperCtx.fillText("THE DAILY PROPHET • SPECIAL EDITION", padX, topY - 8);
+
+      const heroSize = Math.max(44, Math.min(110, w * 0.082));
+      paperCtx.font = `italic 400 ${heroSize}px Georgia, serif`;
+      paperCtx.textBaseline = "top";
+      if (isTransition && editionLabel) {
+        paperCtx.fillText("Turning to:", padX, h * 0.28);
+        paperCtx.fillText(editionLabel, padX, h * 0.28 + heroSize * 1.02);
+      } else {
+        paperCtx.fillText("The Search Ends Here.", padX, h * 0.32);
+      }
+
+      paperCtx.font = `400 ${Math.max(16, w * 0.016)}px Georgia, serif`;
+      paperCtx.fillStyle = "#3a2e22";
+      paperCtx.fillText(
+        isTransition
+          ? "Igniting the next broadsheet edition..."
+          : "Scroll to reveal Most Wanted: Full Stack AI Engineer…",
+        padX,
+        isTransition ? h * 0.28 + heroSize * 2.3 : h * 0.32 + heroSize * 1.35
+      );
+
+      paperCtx.restore();
+    }
+
+    const fireParticles: FireParticle[] = [];
     const embers: EmberParticle[] = [];
-    const ashFlakes: AshFlake[] = [];
+    const smokeWisps: SmokeWisp[] = [];
 
     let progress = 0;
-    let accelerated = false;
-    let animId = 0;
-    let fadeTimeoutId = 0;
-    const startTime = performance.now();
-    const delayMs = 420;
-    const burnDurationMs = 1950;
+    let targetProgress = isTransition ? 0.04 : 0;
+    let isBurning = isTransition;
+    let ignitionOrigin = { x: 0.86, y: 0.82 };
+    let lastTime = performance.now();
+    let timeSec = 0;
+    let rafId = 0;
 
-    const handleClick = (e: MouseEvent) => {
-      if (progress < 0.18) {
-        originX = e.clientX;
-        originY = e.clientY;
-      } else {
-        pockets.push({
-          x: e.clientX,
-          y: e.clientY,
-          triggerAt: progress,
-          maxRadius: 140,
-          harmonics: createHarmonics(6, 11),
+    function spawnFire(normX: number, normY: number, w: number, h: number) {
+      const px = normX * w;
+      const py = normY * h;
+
+      if (fireParticles.length < 480 && Math.random() < 0.55 * flameIntensity) {
+        fireParticles.push({
+          x: px + (Math.random() - 0.5) * 14,
+          y: py + (Math.random() - 0.5) * 10,
+          vx: (Math.random() - 0.6) * 28,
+          vy: -65 - Math.random() * 135 * flameIntensity,
+          size: (14 + Math.random() * 24) * Math.sqrt(flameIntensity),
+          life: 1,
+          decay: 0.028 + Math.random() * 0.032,
+          wobblePhase: Math.random() * Math.PI * 2,
+          wobbleSpeed: 7 + Math.random() * 6,
         });
       }
-      accelerated = true;
-    };
-    canvas.addEventListener("click", handleClick);
 
-    const spawnParticlesAlongEdge = (
-      cx: number,
-      cy: number,
-      baseR: number,
-      time: number,
-      harmonics: Harmonic[],
-      emberCount: number,
-      ashCount: number
-    ) => {
-      for (let s = 0; s < emberCount; s++) {
-        const angle = Math.random() * Math.PI * 2;
-        const r = getOrganicRadius(angle, baseR, time, harmonics);
+      if (embers.length < 240 && Math.random() < 0.35 * flameIntensity) {
         embers.push({
-          x: cx + Math.cos(angle) * r,
-          y: cy + Math.sin(angle) * r,
-          vx: (Math.random() - 0.5) * 1.4,
-          vy: -Math.random() * 2.5 - 0.7,
-          size: Math.random() * 2.4 + 0.9,
-          life: 0,
-          maxLife: 24 + Math.random() * 28,
-          color: EMBER_COLORS[Math.floor(Math.random() * EMBER_COLORS.length)],
-          flutterPhase: Math.random() * Math.PI * 2,
-          flutterSpeed: 0.12 + Math.random() * 0.12,
+          x: px + (Math.random() - 0.5) * 16,
+          y: py + (Math.random() - 0.5) * 16,
+          vx: -18 - Math.random() * 48,
+          vy: -75 - Math.random() * 145 * flameIntensity,
+          size: (1.5 + Math.random() * 2.6) * Math.min(1.4, flameIntensity),
+          life: 1,
+          decay: 0.015 + Math.random() * 0.022,
         });
       }
 
-      for (let a = 0; a < ashCount; a++) {
-        const angle = Math.random() * Math.PI * 2;
-        const r = getOrganicRadius(angle, baseR, time, harmonics);
-        ashFlakes.push({
-          x: cx + Math.cos(angle) * r,
-          y: cy + Math.sin(angle) * r,
-          vx: (Math.random() - 0.5) * 1.1,
-          vy: -Math.random() * 1.6 - 0.45,
-          width: 3.5 + Math.random() * 5,
-          height: 2 + Math.random() * 3.5,
-          rotation: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.11,
-          curlPhase: Math.random() * Math.PI * 2,
-          curlSpeed: 0.08 + Math.random() * 0.1,
-          life: 0,
-          maxLife: 42 + Math.random() * 36,
-          color: ASH_COLORS[Math.floor(Math.random() * ASH_COLORS.length)],
-          hasEmberEdge: Math.random() < 0.35,
+      if (smokeWisps.length < 85 && Math.random() < 0.32) {
+        smokeWisps.push({
+          x: px + (Math.random() - 0.5) * 22,
+          y: py - 14,
+          vx: (Math.random() - 0.65) * 26,
+          vy: -40 - Math.random() * 65,
+          radius: 18 + Math.random() * 28,
+          life: 1,
+          decay: 0.01 + Math.random() * 0.012,
         });
       }
-    };
+    }
 
-    const drawLayeredBurnPaths = (paths: Path2D[]) => {
-      if (paths.length === 0) return;
+    function resize() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas!.width = Math.round(w * dpr);
+      canvas!.height = Math.round(h * dpr);
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // 1. Wide warm sepia scorch gradient on the paper
-      ctx.save();
-      ctx.lineJoin = "round";
-      ctx.lineCap = "round";
+      const nextMaskW = Math.max(160, Math.round(w * MASK_SCALE));
+      const nextMaskH = Math.max(120, Math.round(h * MASK_SCALE));
+      if (nextMaskW !== maskW || nextMaskH !== maskH) {
+        maskW = nextMaskW;
+        maskH = nextMaskH;
+        maskCanvas.width = maskW;
+        maskCanvas.height = maskH;
+        maskImgData = maskCtx.createImageData(maskW, maskH);
+        rebuildNoiseField();
+      }
+      renderParchmentCover(w, h);
+    }
 
-      ctx.strokeStyle = "rgba(125, 58, 16, 0.24)";
-      ctx.lineWidth = 44;
-      for (let i = 0; i < paths.length; i++) ctx.stroke(paths[i]);
-
-      ctx.strokeStyle = "rgba(92, 36, 10, 0.42)";
-      ctx.lineWidth = 26;
-      for (let i = 0; i < paths.length; i++) ctx.stroke(paths[i]);
-
-      // 2. Dark carbonized char rim
-      ctx.strokeStyle = "rgba(20, 12, 8, 0.92)";
-      ctx.lineWidth = 13;
-      for (let i = 0; i < paths.length; i++) ctx.stroke(paths[i]);
-
-      ctx.strokeStyle = "#080504";
-      ctx.lineWidth = 6;
-      for (let i = 0; i < paths.length; i++) ctx.stroke(paths[i]);
-      ctx.restore();
-
-      // 3. Punch out burned regions using destination-out
-      ctx.save();
-      ctx.globalCompositeOperation = "destination-out";
-      for (let i = 0; i < paths.length; i++) ctx.fill(paths[i]);
-      ctx.restore();
-
-      // 4. Bright incandescent ember glow along the burn boundary
-      ctx.save();
-      ctx.lineJoin = "round";
-      ctx.lineCap = "round";
-
-      ctx.shadowColor = "#ff4500";
-      ctx.shadowBlur = 16;
-      ctx.strokeStyle = "#ff4500";
-      ctx.lineWidth = 4.2;
-      for (let i = 0; i < paths.length; i++) ctx.stroke(paths[i]);
-
-      ctx.shadowColor = "#ff8c00";
-      ctx.shadowBlur = 8;
-      ctx.strokeStyle = "#ff8c00";
-      ctx.lineWidth = 2.2;
-      for (let i = 0; i < paths.length; i++) ctx.stroke(paths[i]);
-
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = "#ffd166";
-      ctx.lineWidth = 1.05;
-      for (let i = 0; i < paths.length; i++) ctx.stroke(paths[i]);
-      ctx.restore();
-    };
-
-    const render = (now: number) => {
-      const elapsed = now - startTime;
-      const activeElapsed = Math.max(0, elapsed - delayMs);
-      const speedMult = accelerated ? 1.9 : 1;
-      progress = Math.min(1, (activeElapsed * speedMult) / burnDurationMs);
-
-      const eased =
-        progress < 0.5
-          ? 4 * progress * progress * progress
-          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-
-      const baseRadius = eased * maxRadius;
-      const noiseTime = elapsed * 0.022;
-
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, width, height);
-
-      // Draw cached parchment/blueprint dossier surface
-      ctx.drawImage(paperCanvas, 0, 0, width, height);
-
-      const activePaths: Path2D[] = [];
-
-      if (baseRadius > 1) {
-        activePaths.push(
-          buildBurnPath(originX, originY, baseRadius, noiseTime, mainHarmonics, 148)
-        );
-
-        if (progress < 0.93) {
-          spawnParticlesAlongEdge(
-            originX,
-            originY,
-            baseRadius,
-            noiseTime,
-            mainHarmonics,
-            4,
-            2
-          );
+    function drawVolumetricFire(dt: number) {
+      for (let i = smokeWisps.length - 1; i >= 0; i--) {
+        const s = smokeWisps[i];
+        s.x += s.vx * dt + Math.sin(timeSec * 3.5 + i) * 0.5;
+        s.y += s.vy * dt;
+        s.radius += 16 * dt;
+        s.life -= s.decay;
+        if (s.life <= 0) {
+          smokeWisps.splice(i, 1);
+          continue;
         }
+        ctx!.save();
+        const smokeGrad = ctx!.createRadialGradient(
+          s.x,
+          s.y,
+          1,
+          s.x,
+          s.y,
+          s.radius
+        );
+        smokeGrad.addColorStop(0, `rgba(28, 22, 18, ${0.26 * s.life})`);
+        smokeGrad.addColorStop(1, "rgba(28, 22, 18, 0)");
+        ctx!.fillStyle = smokeGrad;
+        ctx!.beginPath();
+        ctx!.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx!.fill();
+        ctx!.restore();
       }
 
-      for (let i = 0; i < pockets.length; i++) {
-        const pocket = pockets[i];
-        if (progress <= pocket.triggerAt) continue;
-
-        const localT = Math.min(1, (progress - pocket.triggerAt) / 0.34);
-        const pocketRadius = (1 - Math.pow(1 - localT, 2)) * pocket.maxRadius;
-        if (pocketRadius <= 1) continue;
-
-        activePaths.push(
-          buildBurnPath(pocket.x, pocket.y, pocketRadius, noiseTime, pocket.harmonics, 64)
-        );
-
-        if (localT < 0.92 && progress < 0.92) {
-          spawnParticlesAlongEdge(
-            pocket.x,
-            pocket.y,
-            pocketRadius,
-            noiseTime,
-            pocket.harmonics,
-            1,
-            1
-          );
-        }
-      }
-
-      drawLayeredBurnPaths(activePaths);
-
-      // Dark curling ash flakes drifting upward
-      for (let i = ashFlakes.length - 1; i >= 0; i--) {
-        const f = ashFlakes[i];
-        f.life++;
-        const alpha = 1 - f.life / f.maxLife;
-        if (alpha <= 0) {
-          ashFlakes.splice(i, 1);
+      ctx!.save();
+      ctx!.globalCompositeOperation = "lighter";
+      for (let i = fireParticles.length - 1; i >= 0; i--) {
+        const f = fireParticles[i];
+        f.wobblePhase += f.wobbleSpeed * dt;
+        f.x += f.vx * dt + Math.sin(f.wobblePhase) * 1.15;
+        f.y += f.vy * dt;
+        f.life -= f.decay;
+        if (f.life <= 0) {
+          fireParticles.splice(i, 1);
           continue;
         }
 
-        f.curlPhase += f.curlSpeed;
-        f.x += f.vx + Math.sin(f.curlPhase) * 0.45;
-        f.y += f.vy;
-        f.vy -= 0.012;
-        f.rotation += f.vRot;
+        const curRadius = f.size * (0.35 + f.life * 0.85);
+        const stretchY = 1.45 + (1 - f.life) * 0.65;
 
-        const curlScaleX = 0.35 + Math.abs(Math.cos(f.curlPhase)) * 0.65;
+        ctx!.save();
+        ctx!.translate(f.x, f.y);
+        ctx!.scale(1, stretchY);
 
-        ctx.save();
-        ctx.globalAlpha = alpha * 0.88;
-        ctx.translate(f.x, f.y);
-        ctx.rotate(f.rotation);
-        ctx.scale(curlScaleX, 1);
-
-        ctx.fillStyle = f.color;
-        ctx.beginPath();
-        ctx.moveTo(-f.width * 0.5, -f.height * 0.35);
-        ctx.quadraticCurveTo(0, -f.height * 0.7, f.width * 0.5, -f.height * 0.2);
-        ctx.lineTo(f.width * 0.4, f.height * 0.45);
-        ctx.quadraticCurveTo(-f.width * 0.1, f.height * 0.65, -f.width * 0.5, f.height * 0.25);
-        ctx.closePath();
-        ctx.fill();
-
-        if (f.hasEmberEdge && alpha > 0.35) {
-          ctx.strokeStyle = "#ff4500";
-          ctx.lineWidth = 0.8;
-          ctx.stroke();
+        const grad = ctx!.createRadialGradient(0, 0, 0, 0, 0, curRadius);
+        if (f.life > 0.68) {
+          grad.addColorStop(0, `rgba(255, 250, 215, ${0.72 * f.life})`);
+          grad.addColorStop(0.4, `rgba(255, 165, 35, ${0.52 * f.life})`);
+          grad.addColorStop(0.78, `rgba(225, 52, 8, ${0.24 * f.life})`);
+          grad.addColorStop(1, "rgba(150, 15, 0, 0)");
+        } else {
+          grad.addColorStop(0, `rgba(255, 145, 25, ${0.55 * f.life})`);
+          grad.addColorStop(0.55, `rgba(215, 42, 8, ${0.32 * f.life})`);
+          grad.addColorStop(1, "rgba(120, 10, 0, 0)");
         }
-        ctx.restore();
-      }
 
-      // Floating incandescent ember sparks
+        ctx!.fillStyle = grad;
+        ctx!.beginPath();
+        ctx!.arc(0, 0, curRadius, 0, Math.PI * 2);
+        ctx!.fill();
+        ctx!.restore();
+      }
+      ctx!.restore();
+
       for (let i = embers.length - 1; i >= 0; i--) {
-        const p = embers[i];
-        p.life++;
-        const alpha = 1 - p.life / p.maxLife;
-        if (alpha <= 0) {
+        const e = embers[i];
+        e.x += e.vx * dt + Math.sin(timeSec * 9 + i) * 0.55;
+        e.y += e.vy * dt;
+        e.life -= e.decay;
+        if (e.life <= 0) {
           embers.splice(i, 1);
           continue;
         }
+        ctx!.save();
+        ctx!.globalCompositeOperation = "lighter";
+        ctx!.globalAlpha = Math.max(0, e.life);
+        ctx!.fillStyle = e.life > 0.55 ? "#fff1a8" : "#ff6a1a";
+        ctx!.shadowColor = "#ff5500";
+        ctx!.shadowBlur = 10;
+        ctx!.beginPath();
+        ctx!.arc(e.x, e.y, e.size * e.life, 0, Math.PI * 2);
+        ctx!.fill();
+        ctx!.restore();
+      }
+    }
 
-        p.flutterPhase += p.flutterSpeed;
-        p.x += p.vx + Math.sin(p.flutterPhase) * 0.35;
-        p.y += p.vy;
-        p.vy -= 0.025;
+    function loop(now: number) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      timeSec += dt;
 
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = p.color;
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = 8;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size * (0.4 + alpha * 0.6), 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      if (isBurning) {
+        targetProgress = Math.min(
+          1,
+          targetProgress + dt * (isTransition ? 1.15 : 0.85)
+        );
+      }
+      progress += (targetProgress - progress) * Math.min(1, dt * 11);
+
+      ctx!.clearRect(0, 0, w, h);
+
+      if (progress >= 0.996 && fireParticles.length === 0) {
+        setDone(true);
+        onComplete?.();
+        return;
       }
 
-      if (progress < 1) {
-        animId = requestAnimationFrame(render);
-      } else {
-        setFadingOut(true);
-        fadeTimeoutId = window.setTimeout(() => {
-          setFadingOut(false);
-          onCompleteRef.current();
-        }, 250);
+      if (!isBurning && progress === 0) {
+        ctx!.drawImage(paperBuffer, 0, 0, w, h);
+        rafId = requestAnimationFrame(loop);
+        return;
+      }
+
+      if (progress < 0.996 && maskImgData && noiseField) {
+        const data = maskImgData.data;
+        const maxDist = 1.58;
+        const threshold = progress * maxDist;
+        const flicker =
+          Math.sin(timeSec * 14) * 0.011 + Math.cos(timeSec * 23) * 0.007;
+
+        for (let gy = 0; gy < maskH; gy++) {
+          const ny = gy / (maskH - 1);
+          for (let gx = 0; gx < maskW; gx++) {
+            const nx = gx / (maskW - 1);
+            const idx = gy * maskW + gx;
+            const nVal = noiseField[idx];
+            const dx = nx - ignitionOrigin.x;
+            const dy = ny - ignitionOrigin.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const diff = dist + (nVal - 0.5) * 0.34 + flicker - threshold;
+            const pIdx = idx * 4;
+
+            if (diff < -0.012) {
+              data[pIdx] = 0;
+              data[pIdx + 1] = 0;
+              data[pIdx + 2] = 0;
+              data[pIdx + 3] = 0;
+            } else if (diff < 0.004) {
+              const edgeAlpha = Math.max(
+                0,
+                Math.min(1, (diff + 0.012) / 0.016)
+              );
+              data[pIdx] = 255;
+              data[pIdx + 1] = 115;
+              data[pIdx + 2] = 20;
+              data[pIdx + 3] = Math.round(edgeAlpha * 255);
+
+              if (Math.random() < 0.018 * flameIntensity) {
+                spawnFire(nx, ny, w, h);
+              }
+            } else if (diff < 0.022) {
+              const charT = (diff - 0.004) / 0.018;
+              data[pIdx] = Math.round(28 + charT * 36);
+              data[pIdx + 1] = Math.round(18 + charT * 24);
+              data[pIdx + 2] = Math.round(14 + charT * 18);
+              data[pIdx + 3] = 255;
+            } else if (diff < 0.052) {
+              const heatT = (diff - 0.022) / 0.03;
+              data[pIdx] = Math.round(64 + heatT * 191);
+              data[pIdx + 1] = Math.round(42 + heatT * 213);
+              data[pIdx + 2] = Math.round(32 + heatT * 223);
+              data[pIdx + 3] = 255;
+            } else {
+              data[pIdx] = 255;
+              data[pIdx + 1] = 255;
+              data[pIdx + 2] = 255;
+              data[pIdx + 3] = 255;
+            }
+          }
+        }
+
+        maskCtx.putImageData(maskImgData, 0, 0);
+        ctx!.save();
+        ctx!.imageSmoothingEnabled = true;
+        ctx!.imageSmoothingQuality = "high";
+        ctx!.drawImage(maskCanvas, 0, 0, w, h);
+        ctx!.globalCompositeOperation = "source-atop";
+        ctx!.drawImage(paperBuffer, 0, 0, w, h);
+        ctx!.globalCompositeOperation = "multiply";
+        ctx!.drawImage(maskCanvas, 0, 0, w, h);
+        ctx!.restore();
+      }
+
+      drawVolumetricFire(dt);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    const startBurnOnScroll = () => {
+      if (!isBurning) {
+        isBurning = true;
+        targetProgress = Math.max(targetProgress, 0.24);
       }
     };
 
-    animId = requestAnimationFrame(render);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.key === "ArrowDown" ||
+        e.key === "PageDown" ||
+        e.key === " "
+      ) {
+        startBurnOnScroll();
+      }
+    };
+
+    resize();
+    window.addEventListener("resize", resize);
+    window.addEventListener("wheel", startBurnOnScroll, { passive: true });
+    window.addEventListener("touchmove", startBurnOnScroll, { passive: true });
+    window.addEventListener("scroll", startBurnOnScroll, { passive: true });
+    window.addEventListener("keydown", handleKeyDown);
+    rafId = requestAnimationFrame(loop);
 
     return () => {
-      cancelAnimationFrame(animId);
-      window.clearTimeout(fadeTimeoutId);
-      window.removeEventListener("resize", syncCanvasSize);
-      canvas.removeEventListener("click", handleClick);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", resize);
+      window.removeEventListener("wheel", startBurnOnScroll);
+      window.removeEventListener("touchmove", startBurnOnScroll);
+      window.removeEventListener("scroll", startBurnOnScroll);
+      window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [active]);
+  }, [flameIntensity, onComplete, isTransition, editionLabel]);
 
-  if (!active) return null;
+  if (done) return null;
 
   return (
-    <div
-      className={`fixed inset-0 z-50 transition-opacity duration-300 ${
-        fadingOut ? "opacity-0 pointer-events-none" : "opacity-100"
+    <canvas
+      ref={canvasRef}
+      className={`fixed inset-0 z-50 w-full h-full ${
+        isTransition ? "pointer-events-none" : "pointer-events-auto cursor-crosshair"
       }`}
-      aria-label="Paper burn intro transition"
-    >
-      <canvas ref={canvasRef} className="block w-full h-full cursor-pointer" />
-
-      <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3">
-        <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-amber-300/85 bg-zinc-900/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-amber-500/25 shadow-sm">
-          <Flame className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
-          Click anywhere to ignite/accelerate
-        </span>
-        <button
-          type="button"
-          onClick={onComplete}
-          className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-zinc-200 bg-zinc-900/85 hover:bg-zinc-800 backdrop-blur-md px-3.5 py-2 rounded-full border border-zinc-700/60 shadow-sm transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-        >
-          Skip
-          <X className="w-3.5 h-3.5" />
-        </button>
-      </div>
-    </div>
+      aria-label="Paper burn intro animation"
+    />
   );
 }

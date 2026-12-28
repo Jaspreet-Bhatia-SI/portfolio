@@ -1,0 +1,155 @@
+================================================================================
+JASPREET BHATIA (JBSI)
+Full-Stack AI Developer & Cloud Engineer
+================================================================================
+
+CONTACT & PROFILES
+------------------
+Email:      bhatiajaspreet161@gmail.com
+Location:   Punjab, India
+Portfolio:  https://jbsi.vercel.app
+GitHub:     https://github.com/Jaspreet-Bhatia-SI
+LinkedIn:   https://linkedin.com/in/jaspreet-bhatia-si
+Instagram:  https://instagram.com/jass_bhatia.si
+
+PROFESSIONAL SUMMARY
+--------------------
+Full-Stack AI Developer and Cloud Engineer pursuing B.Tech in Computer Science
+& Engineering (AI & ML) at Sant Baba Bhag Singh University (SBBSU). Experienced
+in building autonomous AI agents, Retrieval-Augmented Generation (RAG) pipelines,
+scalable full-stack web platforms, and high-utility Python/Terminal CLI tools.
+Focused on turning complex ML pipelines and Linux/cloud infrastructure into
+fast, reliable production products.
+
+EDUCATION
+---------
+B.Tech in Computer Science & Engineering (Specialization in AI & Machine Learning)
+Sant Baba Bhag Singh University (SBBSU), Punjab, India
+Status: Ongoing
+Focus Areas: Machine Learning, Deep Learning, Generative AI, Distributed Systems,
+             and Production Full-Stack Engineering.
+
+EXPERIENCE & INDUSTRIAL TRAINING
+--------------------------------
+1. Web Developer & Website Maintainer (Part-Time) — Sant Baba Bhag Singh University (SBBSU) (Present)
+   - Develop, update, and maintain live university web portals—building PHP/MySQL
+     PhD entrance registration, roll-number generation, and admit-card systems.
+   - Manage production databases, server deployments, and responsive UI updates.
+   - Stack: PHP, MySQL, phpMyAdmin, HTML, CSS, JS, Plesk Web Hosting.
+
+2. AI & Machine Learning Trainee — O7 Services IT Company (2025)
+   - Completed intensive hands-on training in Python, Data Science, Machine
+     Learning, and Generative AI.
+   - Architected autonomous models, RAG pipelines, and agentic frameworks.
+   - Stack: Python, Data Science, Machine Learning, Generative AI, RAG.
+
+3. Cloud Computing Trainee — O7 Services IT Company (2025)
+   - Mastered end-to-end Linux cloud deployments using NGINX, Apache2, SSL/TLS
+     certificates, and firewall hardening.
+   - Independently deployed the Foodzie platform as a production cloud case study.
+   - Stack: Linux, NGINX, Apache2, SSL/TLS, AWS / Cloud.
+
+PROJECTS
+--------
+1. Curator AI Suite (AI & ML | Completed)
+   Tagline: Autonomous AI learning roadmap curator & media ecosystem
+   Live Website: https://curator-ai-jbsi.vercel.app
+   GitHub:       https://github.com/Jaspreet-Bhatia-SI/CuratorAI
+   Stack:        FastAPI, React, Groq LLM, Node.js, FFmpeg
+   Details:
+   - Built an agentic AI ecosystem under JBSI that dynamically generates
+     structured educational roadmaps and curated media playlists from natural
+     language queries, augmented by real-time web search (RAG) across Web and
+     Terminal CLI.
+   - FastAPI backend orchestrating Groq LLM inference and real-time RAG retrieval.
+   - React web interface with interactive roadmap graphs and media streaming.
+   - Companion Terminal CLI (curator-jbsi-cli) and anti-bot resilient media
+     extraction pipeline with FFmpeg.
+
+2. Foodzie Platform (Full-Stack | In Progress)
+   Tagline: Full-stack campus food delivery marketplace & rider portal
+   Live Website: https://foodzie.store
+   GitHub:       https://github.com/Jaspreet-Bhatia-SI/foodzie
+   Stack:        Next.js, Express.js, PostgreSQL, Supabase, NGINX, JWT
+   Details:
+   - Comprehensive multi-portal food ordering and delivery marketplace
+     engineered for campus scale with role-based Customer, Vendor, and Rider
+     workflows.
+   - Next.js App Router frontend with real-time order tracking.
+   - Express.js REST API backed by PostgreSQL and Supabase Auth/Storage.
+   - Hardened production Linux deployment with NGINX reverse proxy and SSL/TLS.
+
+3. Chat with PDF — RAG Agent (AI & ML | Completed)
+   Tagline: Sub-second semantic search, CLI & Streamlit QA + Skill
+   GitHub:  https://github.com/Jaspreet-Bhatia-SI/chat-with-pdf-rag-agent
+   Stack:   Python, LangChain, ChromaDB, Hugging Face, Streamlit, Groq / Ollama
+   Details:
+   - Intelligent Retrieval-Augmented Generation (RAG) agent—also packaged as a
+     reusable Skill (chat-with-pdf-rag-agent)—that ingests
+     multi-page PDFs via pypdf, builds local ChromaDB vector embeddings with
+     Hugging Face all-MiniLM-L6-v2, and answers questions strictly from
+     retrieved context.
+   - rag_engine.py: pypdf extraction + overlapping chunking (800/120).
+   - Dual interfaces: interactive terminal CLI (main.py) and Streamlit Web UI
+     (app.py), powered by Groq API or local Ollama (llama3.2).
+
+4. JBSI File Compressor (CLI & Tools | Completed)
+   Tagline: Multi-codec compression & format converter (CLI + Web Studio)
+   GitHub:  https://github.com/Jaspreet-Bhatia-SI/compressor
+   Stack:   Python CLI, FFmpeg, WebAssembly, ImageMagick, HTML5/JS
+   Details:
+   - Modular compression and format conversion suite supporting 8+ categories:
+     PDF, Images (AVIF/HEIC/GIF), Video, Audio, SVG, Office docs, Fonts, and
+     Archives.
+   - Available as an interactive target-size-slider Python CLI and a 100%
+     client-side, zero-upload browser Web Studio.
+   - Unified codec pipeline wrapping FFmpeg, Ghostscript, and Pillow.
+
+5. JBSI Prints (CLI & Tools | Completed)
+   Tagline: Smart B&W/Color print estimator with UPI & WhatsApp orders
+   GitHub:  https://github.com/Jaspreet-Bhatia-SI/jbsi-prints-web
+   Stack:   HTML5/JS, Tailwind CSS, Python CLI, UPI Deep Links, WhatsApp API
+   Details:
+   - Smart print-shop pricing estimator handling mixed B&W and Color page
+     ranges, automatic free spiral binding above 50 pages, dynamic UPI payment
+     QR/links, and one-click WhatsApp order summaries.
+   - Distributed as both a responsive Web App and Python CLI.
+
+6. ML Algorithm Universe (AI & ML | Completed)
+   Tagline: Interactive visual explorer for core machine learning algorithms
+   GitHub:  https://github.com/Jaspreet-Bhatia-SI/ml-algorithm-universe
+   Stack:   Python, Scikit-learn, PyTorch, Interactive Web, Data Viz
+   Details:
+   - Educational and experimental showcase covering Regression, Classification,
+     Clustering, and Neural Networks with interactive decision-boundary &
+     metric visualizations, backed by 5+ real dataset predictor repositories.
+
+TECHNICAL SKILLS
+----------------
+AI & Machine Learning:
+  PyTorch, TensorFlow, Scikit-learn, LangChain, Hugging Face, RAG Pipelines,
+  OpenCV, MLflow
+
+Full-Stack & CLI:
+  Next.js, React, TypeScript, Tailwind CSS, Node.js, Express.js, FastAPI,
+  Python CLI
+
+Cloud, DevOps & Data:
+  AWS, Azure, Docker, Kubernetes, NGINX, Linux, PostgreSQL, Supabase, Vercel
+
+Languages:
+  Python, TypeScript / JavaScript, C++, C, Java, Bash, SQL
+
+AI Agent Skills & Automation:
+  - Chat with PDF RAG Agent Skill (chat-with-pdf-rag-agent)
+  - Curator JBSI CLI (curator-jbsi-cli)
+  - Multi-Agent Orchestration, Custom MCP/CLI Workflows, NGINX + SSL/TLS
+    Cloud Hardening & CI/CD
+
+CERTIFICATES & ACCREDITATIONS
+-----------------------------
+- Certificate in AI, Machine Learning & Generative AI — O7 Services IT Company (2025)
+- Certificate in Cloud Computing & Linux Server Deployment — O7 Services IT Company (2025)
+- Full-Stack AI & RAG Systems Portfolio — Verified Open-Source Repositories
+
+================================================================================

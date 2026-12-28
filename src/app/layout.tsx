@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, UnifrakturMaguntia, Playfair_Display, Libre_Baskerville } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -9,6 +9,26 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const blackletter = UnifrakturMaguntia({
+  weight: "400",
+  variable: "--font-blackletter",
+  subsets: ["latin"],
+});
+
+const playfair = Playfair_Display({
+  weight: ["700", "800", "900"],
+  style: ["normal", "italic"],
+  variable: "--font-editorial-display",
+  subsets: ["latin"],
+});
+
+const baskerville = Libre_Baskerville({
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-editorial-body",
   subsets: ["latin"],
 });
 
@@ -41,7 +61,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${blackletter.variable} ${playfair.variable} ${baskerville.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-zinc-950 text-zinc-100 font-sans selection:bg-amber-500/30 selection:text-amber-200">
         {children}

@@ -1,0 +1,396 @@
+================================================================================
+THE DAILY PROPHET — JASPREET BHATIA (JBSI) PORTFOLIO
+COMPLETE STRUCTURE, CARD DETAILS & EXACT COPY
+================================================================================
+
+GLOBAL DESIGN & INTERACTION RULES
+--------------------------------------------------------------------------------
+1. Single Aesthetic Throughout:
+   - The entire portfolio uses ONLY "The Daily Prophet" vintage broadsheet design
+     (warm aged newsprint #f2e8d5 / #e6d7ba, charcoal ink #171412, condensed
+     display headlines, serif editorial body copy, double-rule borders, and
+     ornate corner frames). All previous dark/modern sections are removed.
+2. Scroll-to-Dust Page Transitions:
+   - Each section is a full-viewport broadsheet page.
+   - As the user scrolls down, the current page's cards/boxes disintegrate into
+     drifting sepia/charcoal dust particles (Canvas particle burst + clip-path
+     dissolve) to reveal the next broadsheet page underneath.
+3. Photo Asset:
+   - Uses /profile-downloads.webp (IMG_20251201_003146_615.webp from Downloads)
+     styled in vintage monochrome/sepia newsprint tone (no background removal).
+
+================================================================================
+PAGE 1 — COVER EDITION (THE DAILY PROPHET FRONT PAGE)
+================================================================================
+[TOP MASTHEAD BAR]
+- Left Crest + Label: "JBSI" crest | "MOST WANTED"
+- Center Masthead: "The DAILY PROPHET"
+- Subtitle Ribbon: "★ THE TECH WORLD'S BEGUILING BROADSHEET OF CHOICE ★"
+- Meta Strip: "VOL. XIV No. 317"  |  "• PORTFOLIO EDITION •"  |  "• MNC REWARD"
+
+[MAIN BANNER HEADLINE]
+- Headline: "MOST WANTED: FULL STACK AI ENGINEER"
+- Deck / Subheadline: "Autonomous Agents, Zero Latency, and Unlawful Speed"
+
+[LEFT COLUMN — TOP CARD: "Who Is He?"]
+- Heading: "Who Is He?"
+- Subheading: "A Rebel, A Dreamer, A Little Bit Dangerous"
+- Body Copy (Drop-cap 'L'):
+  "Locals can't stop talking about the enigmatic full-stack AI engineer seen around
+  Punjab, captured building autonomous AI agents that deliver superhuman code,
+  outpace legacy web developers, and deploy production-ready systems at unlawful
+  speeds."
+  "\"He took on the workload of an entire engineering squad,\" noted one stunned
+  observer."
+  "Pushing code on Friday afternoons, consuming hazardous amounts of caffeine,
+  and automating complex operations with zero latency."
+
+[LEFT COLUMN — BOTTOM CARD: "Criminal Dossier"]
+- Heading: "Criminal Dossier"
+- Illustration: Vintage books, compass & gears engraving
+- Bullet List:
+  • B.Tech in Computer Science & Engineering — Specialization in AI & ML (SBBSU)
+  • AI & Machine Learning Trainee — O7 Services IT Company (2025)
+  • Cloud Computing & Linux Infrastructure Trainee — O7 Services (2025)
+  • Creator of Curator AI, Foodzie & Chat with PDF RAG Agent
+  • Multi-Platform Builder: Web & Python/Terminal CLI
+
+[CENTER COLUMN — HERO PORTRAIT]
+- Framed vintage photo (/profile-downloads.webp)
+- Caption Banner: "The engineer everyone's talking about — and no one can quite explain."
+- Question Headline Below Photo:
+  "IS HE A REBEL? OR JUST THE MOST DANGEROUSLY PRODUCTIVE ENGINEER?"
+
+[CENTER COLUMN — BOTTOM 3 MINI CARDS]
+- Card 1:
+  Title: "The Stack"
+  Text: "Python, TypeScript, React, Next.js, LangChain, FastAPI, Docker,
+         PostgreSQL, Supabase, AWS & NGINX."
+- Card 2:
+  Title: "The Speed"
+  Text: "Code deployed in record time. Autonomous agents and full-stack pipelines
+         operating 24/7 without friction or delay."
+- Card 3:
+  Title: "MNC Inquiries"
+  Text: "Immediate contact required for elite AI agent architecture, RAG systems,
+         and production full-stack engineering."
+
+[RIGHT COLUMN — TOP CARD: "Notorious Projects"]
+- Heading: "Notorious Projects"
+- Illustration: Vintage clockwork & gears engraving
+- Bullet List:
+  • CURATOR AI SUITE: Autonomous AI learning roadmap curator & media ecosystem
+    across Web & Terminal CLI. (curator.foodzie.store)
+  • FOODZIE PLATFORM: Full-stack campus food delivery marketplace & rider
+    portal deployed on Linux/NGINX. (foodzie.store)
+  • CHAT WITH PDF (RAG AGENT): Sub-second semantic PDF search via ChromaDB,
+    LangChain & Antigravity Skill.
+  • JBSI FILE COMPRESSOR: Multi-codec Python CLI & zero-upload Web Studio.
+
+[RIGHT COLUMN — BOTTOM CARD: "MNC Hideout & Contact"]
+- Heading: "MNC Hideout & Contact"
+- Details:
+  • Email: bhatiajaspreet161@gmail.com
+  • Location: Punjab, India
+  • LinkedIn: linkedin.com/in/jaspreet-bhatia-si
+  • GitHub: github.com/Jaspreet-Bhatia-SI
+  • Instagram: @jass_bhatia.si
+
+[PAGE 1 FOOTER]
+- "★ SOME ENGINEERS ARE BORN TO CODE. HE WAS BORN TO SHIP. ★"
+- Scroll indicator: "SCROLL TO TURN TO DUST & ENTER DOSSIER ↓"
+
+--------------------------------------------------------------------------------
+[SCROLL → DUST DISINTEGRATION TRANSITION]
+--------------------------------------------------------------------------------
+
+================================================================================
+PAGE 2 — ABOUT ME EDITION ("WHO IS JASPREET BHATIA?")
+================================================================================
+[HEADER STRIP]
+- "PAGE 02  |  EXCLUSIVE BIOGRAPHY  |  THE JBSI DOSSIER"
+
+[MAIN HEADLINE]
+- "INSIDE THE MIND OF JASPREET BHATIA (JBSI)"
+- Subheadline: "Full-Stack AI Developer & Cloud Engineer — Building Fast, Reliable Products"
+
+[CARD 1 — THE ORIGIN DISPATCH (Left)]
+- Title: "THE ENGINEER BEHIND THE CODE"
+- Copy:
+  "I build autonomous AI agents, scalable full-stack web platforms, and
+  high-utility developer tools. Focused on turning complex ML pipelines and
+  cloud infrastructure into fast, reliable products."
+  "Currently pursuing B.Tech in Computer Science & Engineering (AI & ML) at
+  Sant Baba Bhag Singh University (SBBSU), Punjab, I bridge academic machine
+  learning with production-grade full-stack engineering."
+
+[CARD 2 — ENGINEERING PHILOSOPHY (Center)]
+- Title: "BUILD-FIRST PHILOSOPHY"
+- 3 Bullet Principles:
+  • ZERO LATENCY MINDSET: Ship lean, deterministic backends with FastAPI,
+    Next.js, and PostgreSQL.
+  • LOCAL-FIRST & PRIVACY-AWARE AI: Engineer RAG pipelines with ChromaDB,
+    Hugging Face embeddings, and local Ollama / Groq inference.
+  • END-TO-END OWNERSHIP: From UI/UX and database schema to Linux, NGINX,
+    SSL/TLS, and cloud deployment.
+
+[CARD 3 — FIELD RECORD / QUICK STATS (Right)]
+- Title: "FIELD RECORD"
+- Stat Rows:
+  • Brand: JBSI Technologies
+  • Base of Operations: Punjab, India
+  • Focus: Autonomous AI Agents, RAG, Full-Stack & Cloud
+  • Platforms Shipped: Web & Terminal CLI
+  • Status: Open to Full-Time Roles & High-Impact Builds
+
+--------------------------------------------------------------------------------
+[SCROLL → DUST DISINTEGRATION TRANSITION]
+--------------------------------------------------------------------------------
+
+================================================================================
+PAGES 3 TO 8 — NOTORIOUS PROJECTS (ONE FULL BROADSHEET PAGE PER PROJECT)
+================================================================================
+
+--- PAGE 3: PROJECT 01 / 06 — CURATOR AI SUITE ---
+- Header Strip: "CASE FILE #01  |  AI & ML  |  STATUS: COMPLETED"
+- Headline: "CURATOR AI SUITE"
+- Subheadline: "Autonomous AI learning roadmap curator & media ecosystem"
+- Left Card ("THE BRIEF"):
+  "An agentic AI ecosystem under JBSI that dynamically generates structured
+  educational roadmaps and curated media playlists from natural language
+  queries, augmented by real-time web search (RAG) across Web and Terminal CLI."
+- Center Card ("ARCHITECTURE & TECH STACK"):
+  • FastAPI backend orchestrating Groq LLM inference & real-time RAG retrieval
+  • React web interface with interactive roadmap graphs & media streaming
+  • Companion Terminal CLI (curator-jbsi-cli)
+  • Stack Badges: FastAPI | React | Groq LLM | Node.js | FFmpeg
+- Right Card ("KEY HIGHLIGHTS & VERIFIED LINKS"):
+  • Dual-platform suite: Web and Terminal CLI
+  • Anti-bot resilient media extraction pipeline with FFmpeg
+  • Real-time search-augmented roadmap synthesis
+  • Live Website: https://curator.foodzie.store
+  • GitHub Repo: https://github.com/Jaspreet-Bhatia-SI/CuratorAI
+
+--- PAGE 4: PROJECT 02 / 06 — FOODZIE PLATFORM ---
+- Header Strip: "CASE FILE #02  |  FULL-STACK  |  STATUS: IN PROGRESS"
+- Headline: "FOODZIE PLATFORM"
+- Subheadline: "Full-stack campus food delivery marketplace & rider portal"
+- Left Card ("THE BRIEF"):
+  "A comprehensive multi-portal food ordering and delivery marketplace
+  engineered for campus scale, featuring dedicated customer, vendor, and rider
+  workflows backed by a hardened Linux/NGINX cloud deployment."
+- Center Card ("ARCHITECTURE & TECH STACK"):
+  • Next.js App Router frontend with real-time order tracking
+  • Express.js REST API + PostgreSQL & Supabase Auth/Storage
+  • Production Linux deployment with NGINX reverse proxy and SSL/TLS
+  • Stack Badges: Next.js | Express.js | PostgreSQL | Supabase | NGINX | JWT
+- Right Card ("KEY HIGHLIGHTS & VERIFIED LINKS"):
+  • Role-based access across Customer, Vendor, and Rider portals
+  • Independently deployed as a cloud infrastructure case study
+  • Optimized order processing & inventory APIs
+  • Live Website: https://foodzie.store
+  • GitHub Repo: https://github.com/Jaspreet-Bhatia-SI/foodzie
+
+--- PAGE 5: PROJECT 03 / 06 — CHAT WITH PDF (RAG AGENT) ---
+- Header Strip: "CASE FILE #03  |  AI & ML  |  STATUS: COMPLETED"
+- Headline: "CHAT WITH PDF (RAG AGENT)"
+- Subheadline: "Sub-second semantic search, CLI & Streamlit QA + Antigravity Skill"
+- Left Card ("THE BRIEF"):
+  "An intelligent Retrieval-Augmented Generation (RAG) agent—also packaged as a
+  reusable Antigravity AI Skill (chat-with-pdf-rag-agent)—that ingests
+  multi-page PDFs via pypdf, builds local ChromaDB vector embeddings, and
+  answers questions strictly from retrieved context."
+- Center Card ("ARCHITECTURE & TECH STACK"):
+  • rag_engine.py: pypdf extraction + overlapping chunking (800/120) &
+    all-MiniLM-L6-v2 embeddings in ChromaDB
+  • Dual interfaces: interactive terminal CLI (main.py) & Streamlit Web UI (app.py)
+  • Grounded inference via Groq API or local Ollama (llama3.2), integrated as
+    an Antigravity Agent Skill
+  • Stack Badges: Python | LangChain | ChromaDB | Hugging Face | Streamlit | Groq / Ollama
+- Right Card ("KEY HIGHLIGHTS & VERIFIED LINKS"):
+  • Available as CLI, Streamlit Web UI & Antigravity Agent Skill
+  • Privacy-friendly local Hugging Face embeddings + ChromaDB
+  • Zero-hallucination context-grounded PDF answers
+  • GitHub Repo: https://github.com/Jaspreet-Bhatia-SI/chat-with-pdf-rag-agent
+
+--- PAGE 6: PROJECT 04 / 06 — JBSI FILE COMPRESSOR ---
+- Header Strip: "CASE FILE #04  |  CLI & TOOLS  |  STATUS: COMPLETED"
+- Headline: "JBSI FILE COMPRESSOR"
+- Subheadline: "Multi-codec compression & format converter (CLI + Web Studio)"
+- Left Card ("THE BRIEF"):
+  "A modular compression and format conversion suite supporting PDF, Images
+  (AVIF/HEIC/GIF), Video, Audio, SVG, Office docs, Fonts, and Archives—available
+  as an interactive size-slider Python CLI and a zero-upload browser studio."
+- Center Card ("ARCHITECTURE & TECH STACK"):
+  • Modular Python CLI with interactive target-size slider
+  • Zero-upload browser-local Web Studio for privacy-first compression
+  • Unified codec pipeline wrapping FFmpeg, Ghostscript, and Pillow
+  • Stack Badges: Python CLI | FFmpeg | WebAssembly | ImageMagick | HTML5/JS
+- Right Card ("KEY HIGHLIGHTS & VERIFIED LINKS"):
+  • Supports 8+ media & document categories
+  • 100% client-side processing in the Web Studio version
+  • Smart quality-vs-size targeting
+  • GitHub Repo: https://github.com/Jaspreet-Bhatia-SI/compressor
+
+--- PAGE 7: PROJECT 05 / 06 — JBSI PRINTS ---
+- Header Strip: "CASE FILE #05  |  CLI & TOOLS  |  STATUS: COMPLETED"
+- Headline: "JBSI PRINTS"
+- Subheadline: "Smart B&W/Color print estimator with UPI & WhatsApp orders"
+- Left Card ("THE BRIEF"):
+  "A smart print-shop pricing estimator handling mixed B&W and Color page
+  ranges, automatic free spiral binding above 50 pages, instant UPI checkout
+  QR/links, and one-click WhatsApp order summaries."
+- Center Card ("ARCHITECTURE & TECH STACK"):
+  • Range-parser engine for mixed B&W / Color page specifications
+  • Dynamic UPI payment URI generator & WhatsApp order formatter
+  • Available as both a responsive Web App and Python CLI
+  • Stack Badges: HTML5/JS | Tailwind CSS | Python CLI | UPI Deep Links | WhatsApp API
+- Right Card ("KEY HIGHLIGHTS & VERIFIED LINKS"):
+  • Zero-friction UPI & WhatsApp order handoff
+  • Automatic tier discounts & binding rules
+  • Dual Web + CLI distribution
+  • GitHub Repo: https://github.com/Jaspreet-Bhatia-SI/jbsi-prints-web
+
+--- PAGE 8: PROJECT 06 / 06 — ML ALGORITHM UNIVERSE ---
+- Header Strip: "CASE FILE #06  |  AI & ML  |  STATUS: COMPLETED"
+- Headline: "ML ALGORITHM UNIVERSE"
+- Subheadline: "Interactive visual explorer for core machine learning algorithms"
+- Left Card ("THE BRIEF"):
+  "An educational and experimental showcase exploring supervised, unsupervised,
+  and deep learning algorithms—complete with benchmark predictors for housing
+  prices, audio features, and placement analytics."
+- Center Card ("ARCHITECTURE & TECH STACK"):
+  • Modular ML experiment notebooks & clean inference wrappers
+  • Interactive decision-boundary & metric visualizations
+  • End-to-end preprocessing, feature engineering & evaluation pipelines
+  • Stack Badges: Python | Scikit-learn | PyTorch | Interactive Web | Data Viz
+- Right Card ("KEY HIGHLIGHTS & VERIFIED LINKS"):
+  • Covers Regression, Classification, Clustering & Neural Nets
+  • Backed by 5+ real dataset predictor repositories
+  • Built for intuitive intuition-building
+  • GitHub Repo: https://github.com/Jaspreet-Bhatia-SI/ml-algorithm-universe
+
+--------------------------------------------------------------------------------
+[SCROLL → DUST DISINTEGRATION TRANSITION]
+--------------------------------------------------------------------------------
+
+================================================================================
+PAGE 9 — TECHNICAL ARSENAL & AI AGENT SKILLS EDITION
+================================================================================
+[HEADER STRIP]
+- "PAGE 09  |  TECHNICAL ARSENAL  |  SKILLS & AGENT CAPABILITIES"
+
+[MAIN HEADLINE]
+- "CLASSIFIED CAPABILITIES & AGENT SKILLS"
+
+[CARD 1 — AI & MACHINE LEARNING]
+- PyTorch | TensorFlow | Scikit-learn | LangChain | Hugging Face |
+  RAG Pipelines | OpenCV | MLflow
+
+[CARD 2 — FULL-STACK & CLI]
+- Next.js | React | TypeScript | Tailwind CSS | Node.js | Express.js |
+  FastAPI | Python CLI
+
+[CARD 3 — CLOUD, DEVOPS & DATA]
+- AWS | Azure | Docker | Kubernetes | NGINX | Linux | PostgreSQL |
+  Supabase | Vercel
+
+[CARD 4 — PROGRAMMING LANGUAGES]
+- Python | TypeScript / JS | C++ | C | Java | Bash | SQL
+
+[CARD 5 — FEATURED AI AGENT SKILLS & TOOLING (Wide Highlight Card)]
+- "Chat with PDF RAG Agent Skill (chat-with-pdf-rag-agent)":
+  Ingests PDFs via pypdf, builds ChromaDB vector embeddings with Hugging Face
+  all-MiniLM-L6-v2, and answers grounded questions via Groq or local Ollama.
+- "Curator JBSI CLI (curator-jbsi-cli)":
+  Terminal-first AI roadmap & media pipeline with FFmpeg integration.
+- "Multi-Agent Orchestration & Automation":
+  Custom MCP/CLI workflows, NGINX + SSL/TLS cloud hardening, and CI/CD.
+
+--------------------------------------------------------------------------------
+[SCROLL → DUST DISINTEGRATION TRANSITION]
+--------------------------------------------------------------------------------
+
+================================================================================
+PAGE 10 — EDUCATION, TRAINING COURSES & CERTIFICATES EDITION
+================================================================================
+[HEADER STRIP]
+- "PAGE 10  |  ACADEMIC & FIELD CREDENTIALS  |  VERIFIED DOSSIER"
+
+[MAIN HEADLINE]
+- "EDUCATION, TRAINING & CERTIFICATIONS"
+
+[CARD 1 — DEGREE EDUCATION]
+- Badge: "ONGOING"
+- Title: "B.Tech in Computer Science & Engineering (AI & ML)"
+- Institution: "Sant Baba Bhag Singh University (SBBSU), Punjab"
+- Details:
+  "Focused on Machine Learning, Deep Learning, Generative AI, Distributed
+  Systems, and production full-stack engineering with a build-first mindset."
+
+[CARD 2 — INDUSTRIAL TRAINING / COURSE 1]
+- Badge: "2025"
+- Title: "AI & Machine Learning Trainee"
+- Organization: "O7 Services IT Company"
+- Details:
+  "Completed intensive hands-on training in Python, Data Science, Machine
+  Learning, and Generative AI—architecting autonomous models, RAG pipelines,
+  and agentic frameworks."
+- Tags: Python | Data Science | Machine Learning | Generative AI | RAG
+
+[CARD 3 — INDUSTRIAL TRAINING / COURSE 2]
+- Badge: "2025"
+- Title: "Cloud Computing Trainee"
+- Organization: "O7 Services IT Company"
+- Details:
+  "Mastered end-to-end Linux cloud deployments using NGINX, Apache2, SSL/TLS
+  certificates, and firewall hardening—deploying the Foodzie platform as a
+  production case study."
+- Tags: Linux | NGINX | Apache2 | SSL/TLS | AWS / Cloud
+
+[CARD 4 — CERTIFICATES & CREDENTIALS]
+- Title: "CERTIFICATES & TECHNICAL ACCREDITATIONS"
+- Entries:
+  • Certificate in AI, Machine Learning & Generative AI — O7 Services (2025)
+  • Certificate in Cloud Computing & Linux Server Deployment — O7 Services (2025)
+  • Full-Stack AI & RAG Systems Portfolio (Verified Open-Source Repositories)
+  *(Note: Tell me if you want to add specific Coursera/Udemy/NPTEL/Hackathon
+    certificate names, dates, or credential links here.)*
+
+--------------------------------------------------------------------------------
+[SCROLL → DUST DISINTEGRATION TRANSITION]
+--------------------------------------------------------------------------------
+
+================================================================================
+PAGE 11 — FINAL EDITION: SOCIAL PROFILES & DIRECT CONTACT
+================================================================================
+[HEADER STRIP]
+- "PAGE 11  |  FINAL DISPATCH  |  MNC HIDEOUT & CONTACT"
+
+[MAIN HEADLINE]
+- "SEND AN OWL OR DIRECT DISPATCH"
+- Subheadline: "Open to Full-Time Engineering Roles, AI/ML Collaborations & Product Builds"
+
+[CARD 1 — DIRECT EMAIL DISPATCH]
+- Email: bhatiajaspreet161@gmail.com
+- Actions: "Send Email" (mailto:) + "Copy Address" button
+
+[CARD 2 — SOCIAL & DEVELOPER PROFILES]
+- GitHub:    https://github.com/Jaspreet-Bhatia-SI
+- LinkedIn:  https://linkedin.com/in/jaspreet-bhatia-si
+- Instagram: https://instagram.com/jass_bhatia.si
+- Live Sites:
+  • Foodzie:    https://foodzie.store
+  • Curator AI: https://curator.foodzie.store
+
+[CARD 3 — LOCATION & AVAILABILITY]
+- Base: Punjab, India
+- Availability: Immediate for AI/ML, Full-Stack & Cloud Engineering Roles
+
+[FINAL FOOTER]
+- "© 2026 THE DAILY PROPHET · JBSI TECHNOLOGIES · JASPREET BHATIA"
+- "REPLAY FROM COVER ↑" button
+
+================================================================================
+END OF STRUCTURE & COPY
+================================================================================
