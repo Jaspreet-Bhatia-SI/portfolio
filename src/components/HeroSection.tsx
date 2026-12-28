@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowDownRight, MapPin, Sparkles } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
+import PhotoDustPortrait from "@/components/PhotoDustPortrait";
 import { PROFILE } from "@/data/portfolio";
 
 export default function HeroSection() {
@@ -90,16 +90,12 @@ export default function HeroSection() {
             className="lg:col-span-4"
           >
             <div className="relative rounded-3xl bg-zinc-900/75 border border-zinc-800/80 p-5 shadow-[0_8px_30px_rgb(0,0,0,0.25)] backdrop-blur-md">
-              <div className="relative aspect-[4/4] w-full overflow-hidden rounded-2xl bg-zinc-800">
-                <Image
-                  src="/profile.jpg"
+              <div className="relative aspect-[4/4] w-full overflow-hidden rounded-2xl bg-[#09090d]">
+                <PhotoDustPortrait
+                  src="/profile-cutout.png"
                   alt="Jaspreet Bhatia"
-                  fill
-                  priority
-                  className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                <div className="pointer-events-none absolute bottom-3 left-3 right-3 z-30 flex items-center justify-between">
                   <div>
                     <p className="text-xs font-mono uppercase tracking-wider text-amber-300">
                       Founder @ JBSI
